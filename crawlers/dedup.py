@@ -6,6 +6,8 @@
 - 合并时优先保留：置信度高 > sourceVerified > 有日期 > 有官网 的记录
 """
 import re
+import unicodedata
+from datetime import date
 
 # 昵称 / 旧名 -> 白名单官方名（保证正大杯↔市场调查 等被合并）
 ALIASES = {
@@ -34,14 +36,14 @@ _REMOVE_TOKENS = [
     "竞赛", "大赛", "杯", "赛", "届",
 ]
 _REMOVE_RE = re.compile(
-    r"第\d+届|[" + "".join(_REMOVE_TOKENS) + r"]|\d{4}|\d{1,2}月\d{1,2}[日号]?|“|”|\"|'|\s"
+    r"第\d+届|(?:" + "|".join(map(re.escape, _REMOVE_TOKENS)) + r")|\d{4}|\d{1,2}月\d{1,2}[日号]?|“|”|\"|'|\s"
 )
 _DIGIT_RE = re.compile(r"\d+")
 
 
 def normalize_name(name):
     """去掉结构词/年份/标点，得到可比较的归一名"""
-    s = name.lower()
+    s = unicodedata.normalize("NFKC", name).lower()
     s = _REMOVE_RE.sub("", s)
     s = _DIGIT_RE.sub("", s)
     return s.strip()
@@ -50,6 +52,8 @@ def normalize_name(name):
 def fuzzy_key(name):
     """计算去重键：先查别名，再归一化（避免别名键是规范名子串导致递归）"""
     for alias_key, canonical in ALIASES.items():
+        if alias_key == "数学建模" and name != alias_key and "高教社杯" not in name:
+            continue
         if alias_key in name and alias_key != canonical:
             return normalize_name(canonical)
     return normalize_name(name)
@@ -76,6 +80,15 @@ def _overlay(base, patch):
         if not base.get(k) and patch.get(k):
             base[k] = patch[k]
     tl_b, tl_p = base.setdefault("timeline", {}), patch.get("timeline", {}) or {}
+    # 陈旧的种子日期不能与本届日期混在一起；仅在旧日程已整体过期时更新。
+    today = date.today().isoformat()
+    old = [v for v in tl_b.values() if isinstance(v, str) and v]
+    if old and max(old) < today and any(isinstance(v, str) and v >= today for v in tl_p.values()):
+        for field in tl_b:
+            tl_b[field] = None
+        base["status"] = patch.get("status") or "待核实"
+        base["lastUpdated"] = patch.get("lastUpdated") or base.get("lastUpdated")
+        base["timelineSource"] = patch.get("officialUrl")
     for k in ("registrationStart", "registrationDeadline", "submissionDeadline", "competitionDate", "resultDate"):
         if not tl_b.get(k) and tl_p.get(k):
             tl_b[k] = tl_p[k]
@@ -100,6 +113,9 @@ def merge_and_dedupe(all_lists):
         for comp in comp_list:
             comp.setdefault("confidence", "high" if comp.get("sourceVerified") else "medium")
             key = fuzzy_key(comp.get("name", ""))
+            # 各分站的日期与报名链接独立，不能折叠进 ICPC 总条目。
+            if comp.get("source") == "ICPC北京总部" and comp.get("region") == "regional":
+                key = "station:" + comp["name"]
             if not key:
                 key = "___" + comp.get("name", str(id(comp)))
             if key in buckets:

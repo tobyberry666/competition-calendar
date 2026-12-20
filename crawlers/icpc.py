@@ -2,7 +2,7 @@
 ICPC 亚洲区域赛爬虫
 数据源：ICPC北京总部官网
 """
-import requests
+from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 import re
 from datetime import datetime
@@ -25,6 +25,19 @@ def crawl_icpc_regional():
         resp.encoding = "utf-8"
         soup = BeautifulSoup(resp.text, "html.parser")
 
+        # 目录日期是公告发布日期。仅从最新年度汇总表提取实际比赛起始日。
+        summaries = []
+        for anchor in soup.select(".item-list a[href]"):
+            match = re.search(r"(\d{4})\s*ICPC.*区域赛情况汇总", anchor.get_text(strip=True), re.I)
+            target = urljoin(url, anchor["href"])
+            if match and urlsplit(target).netloc == "icpc.pku.edu.cn" and target.startswith("https://"):
+                summaries.append((int(match[1]), target))
+        year = None
+        if summaries:
+            year, url = max(summaries)
+            resp = retry_get(url, headers=HEADERS, timeout=10)
+            soup = BeautifulSoup(resp.content, "html.parser", from_encoding="utf-8")
+
         # 提取赛事列表
         rows = soup.select("table tr")
         for row in rows[1:]:  # 跳过表头
@@ -32,13 +45,21 @@ def crawl_icpc_regional():
             if len(cols) >= 3:
                 location = cols[0].get_text(strip=True)
                 date_text = cols[1].get_text(strip=True)
+                if year:
+                    match = re.match(r"(?:(\d{4})年)?(\d{1,2})月(\d{1,2})", re.sub(r"\s+", "", date_text))
+                    if not match:
+                        continue
+                    try:
+                        date_text = datetime(int(match[1] or year), int(match[2]), int(match[3])).date().isoformat()
+                    except ValueError:
+                        continue
                 link_elem = cols[0].select_one("a")
                 link = link_elem.get("href", "") if link_elem else ""
 
                 if location and date_text:
                     comp_name = f"ICPC国际大学生程序设计竞赛亚洲区域赛（{location}站）"
                     comp_id = make_id(comp_name)
-                    full_link = link if link.startswith("http") else f"https://icpc.pku.edu.cn{link}" if link else "https://icpc.pku.edu.cn"
+                    full_link = urljoin(url, link)
 
                     competitions.append({
                         "id": comp_id,
@@ -59,10 +80,10 @@ def crawl_icpc_regional():
                         "source": "ICPC北京总部",
                         "sourceVerified": False,
                         "lastUpdated": datetime.now().strftime("%Y-%m-%d"),
-                        "difficulty": "Advanced",
+                        "difficulty": "高级",
                         "prize": "",
                         "region": "regional",
-                        "status": "敬请关注"
+                        "status": "以分站公告为准"
                     })
 
         print(f"[ICPC] 爬取到 {len(competitions)} 条区域赛信息")

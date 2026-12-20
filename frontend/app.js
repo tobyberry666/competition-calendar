@@ -3,7 +3,12 @@
     'use strict';
 
     let allCompetitions = [];
-    let favorites = JSON.parse(localStorage.getItem('comp_favorites') || '[]');
+    let favorites = [];
+    let sourceNote = '';
+    try {
+        const saved = JSON.parse(localStorage.getItem('comp_favorites') || '[]');
+        if (Array.isArray(saved)) favorites = saved.filter(id => typeof id === 'string');
+    } catch (error) { console.warn('收藏暂不可读', error.name); }
     let countdownTimer = null;
 
     // 分类筛选（与 crawlers/categories.py 的 STANDARD_CATEGORIES 对齐，前端仅展示常用大类标签）
@@ -45,7 +50,7 @@
         renderLoading();
         window.addEventListener('hashchange', onHashChange);
         loadData().then(ok => {
-            dataLoaded = true;
+            dataLoaded = ok;
             if (ok) route();   // 失败已渲染错误屏，不再覆盖
         });
     });
@@ -58,15 +63,26 @@
 
     async function loadData() {
         try {
-            const res = await fetch('data.json?v=' + Date.now());
+            const res = await fetch('data.json?v=' + Date.now(), { signal: AbortSignal.timeout(20000) });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
-            allCompetitions = data.competitions || data || [];
-            if (!Array.isArray(allCompetitions)) allCompetitions = [];
+            allCompetitions = data.competitions ?? data;
+            if (!Array.isArray(allCompetitions) || !allCompetitions.length ||
+                allCompetitions.some(c => !c || !/^[\w\u4e00-\u9fff-]+$/.test(c.id || '') || !c.name)) {
+                throw new Error('竞赛列表为空或格式异常');
+            }
+            const counts = Object.values(data.source_counts || {});
+            sourceNote = counts.length
+                ? ' · 动态来源 ' + counts.filter(n => n > 0).length + '/' + counts.length + ' 有记录'
+                : ' · 旧快照，动态来源未核验';
+            if (data.updated_at) sourceNote += ' · 采集于 ' + data.updated_at;
             // Normalize: ensure array of objects with required fields
             allCompetitions = allCompetitions.map(c => ({
                 ...c,
-                subcategory: c.subcategory || [],
+                difficulty: ({ Beginner: '入门', Intermediate: '中级', Advanced: '高级' })[c.difficulty] || c.difficulty,
+                subcategory: Array.isArray(c.subcategory) ? c.subcategory : [],
+                timelineSource: /^https?:\/\//i.test(c.timelineSource) ? c.timelineSource : '',
+                officialUrl: /^https?:\/\//i.test(c.officialUrl) ? c.officialUrl : '',
                 timeline: c.timeline || {},
                 location: c.location || {}
             }));
@@ -82,7 +98,7 @@
     function retryLoad() {
         renderLoading();
         loadData().then(ok => {
-            dataLoaded = true;
+            dataLoaded = ok;
             if (ok) route();
         });
     }
@@ -150,7 +166,7 @@
 
     function parseDate(str) {
         if (!str) return null;
-        const d = new Date(str);
+        const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(str) ? str + 'T00:00:00' : str);
         return isNaN(d.getTime()) ? null : d;
     }
 
@@ -164,6 +180,9 @@
         const d = parseDate(deadline);
         if (!d) return null;
         const now = today();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(deadline) && daysBetween(now, d) === 0) {
+            return { text: '今日截止，以公告时间为准', urgent: true, days: 0 };
+        }
         const diffMs = d.getTime() - now.getTime();
         if (diffMs < 0) return { text: '已截止', urgent: true, days: -1 };
         const days = Math.floor(diffMs / 86400000);
@@ -183,7 +202,8 @@
         } else {
             favorites.push(id);
         }
-        localStorage.setItem('comp_favorites', JSON.stringify(favorites));
+        try { localStorage.setItem('comp_favorites', JSON.stringify(favorites)); }
+        catch { window.alert('收藏仅在本页生效，浏览器存储不可用'); }
         route();
     }
 
@@ -239,7 +259,7 @@
         const cd = countdownText(comp.timeline && comp.timeline.registrationDeadline);
         const tags = [];
         if (comp.category) tags.push(`<span class="tag tag-category">${esc(comp.category)}</span>`);
-        if (comp.difficulty) tags.push(`<span class="tag tag-difficulty-${comp.difficulty}">${esc(comp.difficulty)}</span>`);
+        if (comp.difficulty) tags.push(`<span class="tag tag-difficulty-${esc(comp.difficulty)}">${esc(comp.difficulty)}</span>`);
         (comp.subcategory || []).forEach(s => tags.push(`<span class="tag tag-sub">${esc(s)}</span>`));
         // 置信度标识：官方白名单(high)不标；聚合匹配/待核实才显式提示
         const conf = comp.confidence || (comp.sourceVerified ? 'high' : 'medium');
@@ -265,6 +285,7 @@
             <div class="card-meta">
                 ${cd ? `<span>⏰ 报名截止：${esc(comp.timeline && comp.timeline.registrationDeadline || '')} ${countdownHtml}</span>` : ''}
                 ${comp.timeline && comp.timeline.competitionDate ? `<span>📅 比赛：${esc(comp.timeline.competitionDate)}</span>` : ''}
+                ${comp.timeline.submissionDeadline ? `<span>提交截止：${esc(comp.timeline.submissionDeadline)}</span>` : ''}
                 ${comp.location ? `<span>📍 ${esc(comp.location.display || comp.location.city || comp.location.province || '')}</span>` : ''}
                 ${comp.source ? `<span>来源：${esc(comp.source)}</span>` : ''}
             </div>
@@ -275,7 +296,7 @@
         if (!str) return '';
         const d = document.createElement('div');
         d.textContent = str;
-        return d.innerHTML;
+        return d.innerHTML.replaceAll('"', '&quot;').replaceAll("'", '&#39;');
     }
 
     function startCountdownUpdates() {
@@ -311,7 +332,7 @@
         app.innerHTML = `
             <div class="dash-header">
                 <div class="dash-title">竞赛日历</div>
-                <div class="dash-subtitle">全网大学生竞赛信息收集 · 按最近截止日期排序</div>
+                <div class="dash-subtitle">按最近截止日期排序${esc(sourceNote)}</div>
             </div>
 
             <div class="stats-bar">
@@ -481,7 +502,7 @@
         const timelineHtml = renderTimeline(tl);
         const tags = [];
         if (comp.category) tags.push(`<span class="tag tag-category">${esc(comp.category)}</span>`);
-        if (comp.difficulty) tags.push(`<span class="tag tag-difficulty-${comp.difficulty}">${esc(comp.difficulty)}</span>`);
+        if (comp.difficulty) tags.push(`<span class="tag tag-difficulty-${esc(comp.difficulty)}">${esc(comp.difficulty)}</span>`);
         (comp.subcategory || []).forEach(s => tags.push(`<span class="tag tag-sub">${esc(s)}</span>`));
 
         app.innerHTML = `
@@ -492,7 +513,8 @@
                 <div class="detail-tags">${tags.join('')}</div>
 
                 <div class="detail-actions">
-                    ${comp.officialUrl ? `<a href="${esc(comp.officialUrl)}" target="_blank" class="btn btn-primary">🔗 官网</a>` : ''}
+                    ${comp.timelineSource ? `<a href="${esc(comp.timelineSource)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">日程出处</a>` : ''}
+                    ${comp.officialUrl ? `<a href="${esc(comp.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🔗 查看来源</a>` : ''}
                     <button class="btn btn-outline ${favClass}" onclick="window._toggleFav(event,'${esc(comp.id)}')">${favStar} 收藏</button>
                 </div>
 
@@ -518,6 +540,7 @@
         const nodes = [];
         if (tl.registrationStart) nodes.push({ date: tl.registrationStart, label: '报名开始' });
         if (tl.registrationDeadline) nodes.push({ date: tl.registrationDeadline, label: '报名截止' });
+        if (tl.submissionDeadline) nodes.push({ date: tl.submissionDeadline, label: '提交截止' });
         if (tl.competitionDate) nodes.push({ date: tl.competitionDate, label: '比赛日期' });
         if (tl.resultDate) nodes.push({ date: tl.resultDate, label: '结果公布' });
 

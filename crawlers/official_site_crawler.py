@@ -2,7 +2,7 @@
 官网直采截止日期爬虫（"自动搜官网"的准确版）
 - 输入：白名单竞赛列表（含 officialUrl，缺失则先尝试搜索发现）
 - 对每个官网用 requests 抓取，结构化提取报名截止 / 比赛日期
-- 日期合法性校验：仅接受 2026–2028 年且格式合法的日期
+- 日期合法性校验：仅接受 本年起三年内且格式合法的日期
 - 失败 / 无日期：保留白名单基础信息并标 status="待更新"，绝不丢弃条目
 - 复用 saikr 的日期解析与 url_validator 的发现能力
 """
@@ -20,7 +20,7 @@ HEADERS = {
 }
 
 # 仅接受该范围内的年份，过滤掉过期/畸形日期
-VALID_YEARS = {2026, 2027, 2028}
+VALID_YEARS = range(date.today().year, date.today().year + 3)
 
 
 def _year_ok(d):
@@ -117,7 +117,7 @@ def crawl_official_deadlines(competitions, max_items=None):
             if found:
                 url = found
                 comp["officialUrl"] = found
-                comp["sourceVerified"] = True
+                comp["sourceVerified"] = False
                 discovered += 1
 
         reg_deadline = None

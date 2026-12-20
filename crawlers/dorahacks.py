@@ -15,7 +15,10 @@ def crawl_dorahacks():
     competitions = []
     try:
         resp = requests.post(url, json=query, timeout=15)
+        resp.raise_for_status()
         data = resp.json()
+        if data.get("errors"):
+            raise ValueError("GraphQL 查询失败")
         for h in data.get("data", {}).get("hackathons", []):
             prize_str = ""
             if h.get("prizes"):

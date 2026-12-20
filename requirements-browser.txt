@@ -1,0 +1,5 @@
+# Optional. Run python -m playwright install chromium or use installed Microsoft Edge.
+-r requirements.txt
+playwright==1.61.0
+pyee==13.0.1
+greenlet==3.5.3

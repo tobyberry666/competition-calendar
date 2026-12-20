@@ -77,34 +77,7 @@ def guess_subcategory(title):
 
 def parse_date(date_str):
     """解析日期字符串，统一格式为 YYYY-MM-DD。支持日期范围，提取起始日期。"""
-    if not date_str:
-        return None
-    date_str = date_str.strip()
-
-    # 处理日期范围：取第一个日期
-    # 支持分隔符: -, ~, ～, 至, 到
-    range_separators = re.split(r'[-~～至到]', date_str)
-    if len(range_separators) > 1:
-        date_str = range_separators[0].strip()
-
-    # 处理常见格式
-    for fmt in ["%Y.%m.%d", "%Y-%m-%d", "%Y/%m/%d", "%Y年%m月%d日"]:
-        try:
-            return datetime.strptime(date_str, fmt).strftime("%Y-%m-%d")
-        except ValueError:
-            continue
-
-    # 尝试匹配 M月D日 格式
-    m = re.match(r'(\d{1,2})月(\d{1,2})日?', date_str)
-    if m:
-        month, day = int(m.group(1)), int(m.group(2))
-        now = datetime.now()
-        try:
-            return datetime(now.year, month, day).strftime("%Y-%m-%d")
-        except ValueError:
-            return date_str
-
-    return date_str  # 解析失败返回原字符串
+    return parse_date_from_text(date_str)
 
 
 def parse_date_from_text(text):
@@ -120,7 +93,7 @@ def parse_date_from_text(text):
         try:
             return datetime(y, mo, d).strftime("%Y-%m-%d")
         except ValueError:
-            pass
+            return None
 
     # 匹配 YYYY年M月D日
     m = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日?', text)
@@ -129,7 +102,7 @@ def parse_date_from_text(text):
         try:
             return datetime(y, mo, d).strftime("%Y-%m-%d")
         except ValueError:
-            pass
+            return None
 
     # 匹配 M月D日（无年份，用当前年）
     m = re.search(r'(\d{1,2})月(\d{1,2})日?', text)
@@ -139,7 +112,7 @@ def parse_date_from_text(text):
         try:
             return datetime(now.year, mo, d).strftime("%Y-%m-%d")
         except ValueError:
-            pass
+            return None
 
     return None
 
@@ -325,6 +298,10 @@ def crawl_all(max_pages=3):
         all_competitions.extend(items)
         if not items:
             break
+
+    if not all_competitions and max_pages > 0:
+        from .rendered import crawl_saikr_rendered
+        return crawl_saikr_rendered(max_pages=max_pages)
 
     # 去重
     seen = set()

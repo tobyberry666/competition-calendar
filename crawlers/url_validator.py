@@ -48,16 +48,7 @@ def check_url(url, timeout=8):
     try:
         resp = requests.get(url, headers=HEADERS, timeout=timeout, allow_redirects=True)
         return resp.status_code < 400, resp.status_code
-    except requests.exceptions.SSLError:
-        # SSL 错误时尝试 HTTP
-        if url.startswith("https://"):
-            try:
-                resp = requests.get(url.replace("https://", "http://"), headers=HEADERS, timeout=timeout, allow_redirects=True)
-                return resp.status_code < 400, resp.status_code
-            except:
-                pass
-        return False, 0
-    except:
+    except requests.RequestException:
         return False, 0
 
 
@@ -147,6 +138,10 @@ def validate_and_discover_urls(competitions):
                 stats["ok"] += 1
                 continue
         
+        # 保留聚合平台的原始出处，不用搜索结果替换。
+        if url and not comp.get("sourceVerified"):
+            stats["failed"] += 1
+            continue
         # URL 失效或不存在，尝试搜索
         print(f"[URL验证] {name[:20]} 的链接失效(code={code if url else 'N/A'})，正在搜索...")
         new_url = search_official_url(name)
@@ -156,7 +151,7 @@ def validate_and_discover_urls(competitions):
             ok, code = check_url(new_url)
             if ok:
                 comp["officialUrl"] = new_url
-                comp["sourceVerified"] = True
+                comp["sourceVerified"] = False
                 stats["fixed"] += 1
                 print(f"[URL验证] ✓ 找到新链接: {new_url}")
             else:
@@ -168,7 +163,7 @@ def validate_and_discover_urls(competitions):
                 ok, code = check_url(new_url)
                 if ok:
                     comp["officialUrl"] = new_url
-                    comp["sourceVerified"] = True
+                    comp["sourceVerified"] = False
                     stats["fixed"] += 1
                     print(f"[URL验证] ✓ 从已知域名恢复: {new_url}")
                 else:

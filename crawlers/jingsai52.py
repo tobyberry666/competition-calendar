@@ -2,7 +2,8 @@
 我爱竞赛网爬虫 - 第二大聚合平台
 官网：https://www.52jingsai.com
 """
-import requests
+import re
+from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 import time
 from datetime import datetime
@@ -31,38 +32,58 @@ def parse_date(date_str):
     return date_str
 
 
+def deadlines(desc):
+    """只认明确标注的完整年月日，不把发布日期、起始日或月份当作截止日。"""
+    fields = {}
+    for fragment in re.split(r"[；;|。\n]", desc):
+        match = re.search(r"(报名(?:及初赛)?|征稿|截稿|征集|投稿|提交)(截止)?(?:时间|日期)?\s*[：:]\s*(.*)", fragment)
+        if not match or re.search(r"拟|预计|暂定", fragment):
+            continue
+        text = match[3]
+        final = re.search(r"(\d{4}年\d{1,2}月\d{1,2}日)", re.split(r"至|—|~|～|-", text)[-1])
+        if not final:
+            continue
+        if not (match[2] or match[1] == "截稿" or re.search(r"至|—|~|～|-|截止", text)):
+            continue
+        try:
+            date = datetime.strptime(final[1], "%Y年%m月%d日").date().isoformat()
+        except ValueError:
+            continue
+        fields["registrationDeadline" if match[1].startswith("报名") else "submissionDeadline"] = date
+    return fields
+
+
 def crawl_52jingsai(page=1):
     """爬取我爱竞赛网竞赛列表"""
-    url = f"https://www.52jingsai.com/portal.php?page={page}"
+    url = f"https://www.52jingsai.com/bisai/index.php?page={page}"
     competitions = []
 
     try:
         resp = retry_get(url, headers=HEADERS, timeout=10)
-        resp.encoding = "utf-8"
+        resp.encoding = "gb18030" if (resp.encoding or "").lower() in ("gbk", "gb2312") else resp.apparent_encoding or "utf-8"
         soup = BeautifulSoup(resp.text, "html.parser")
 
         items = soup.select(".xld .bbda")
         for item in items:
             try:
-                title_elem = item.select_one(".xs3 a")
+                title_elem = item.select_one(".xs2_tit a, .xs3 a")
                 if not title_elem:
                     continue
 
                 title = title_elem.get_text(strip=True)
                 link = title_elem.get("href", "")
                 if link and not link.startswith("http"):
-                    link = "https://www.52jingsai.com/" + link
+                    link = urljoin("https://www.52jingsai.com/", link)
 
                 # 提取分类
-                cat_elem = item.select_one(".xg1 a")
+                cat_elem = item.select_one(".list_info a, .xg1 a")
                 cat_text = cat_elem.get_text(strip=True) if cat_elem else ""
 
-                # 提取时间
-                time_elem = item.select_one(".time")
-                time_text = time_elem.get_text(strip=True) if time_elem else ""
-
                 # 提取简介
-                desc_elem = item.select_one(".summery")
+                desc_elem = item.select_one(".summery, dd:not(.xg1)")
+                if desc_elem:
+                    for meta in desc_elem.select(".list_info"):
+                        meta.decompose()
                 desc = desc_elem.get_text(strip=True) if desc_elem else ""
 
                 comp_id = make_id(title)
@@ -90,11 +111,12 @@ def crawl_52jingsai(page=1):
                     "difficulty": guess_difficulty(title),
                     "prize": "",
                     "region": "",
-                    "status": "报名中" if "报名" in title or "报名" in desc else "敬请关注"
+                    "status": "敬请关注"
                 }
+                competition["timeline"].update(deadlines(desc))
                 competitions.append(competition)
-            except Exception as e:
-                continue
+            except (AttributeError, ValueError, TypeError) as e:
+                print(f"[我爱竞赛网] 跳过异常条目 {type(e).__name__}")
 
         print(f"[我爱竞赛网] 第{page}页爬取到 {len(competitions)} 条")
         time.sleep(1)

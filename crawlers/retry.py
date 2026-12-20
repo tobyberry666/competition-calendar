@@ -32,6 +32,9 @@ def retry_get(url, headers=None, timeout=10, max_retries=3, backoff=1):
             resp.raise_for_status()  # 检查HTTP错误状态码
             return resp
         except (ConnectionError, Timeout, HTTPError) as e:
+            if isinstance(e, HTTPError) and e.response is not None:
+                if e.response.status_code < 500 and e.response.status_code not in (408, 429):
+                    raise
             last_exception = e
             if attempt < max_retries:
                 wait_time = backoff * attempt

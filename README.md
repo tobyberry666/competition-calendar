@@ -1,17 +1,35 @@
 # 🎯 竞赛日历 · 大学生竞赛信息收集
 
-全网大学生竞赛信息一站聚合，**按最近截止日期排序**，每天早上 7 点自动更新。
+全网大学生竞赛信息一站聚合，**按最近截止日期排序**，每天早上 7 点计划更新。
 **不管是计算机、算法竞赛，还是商科、外语、数学、设计类比赛，想打竞赛的同学都不用再到处找！**
 
 > 受众面向所有专业：计算机 / 算法（ICPC、蓝桥杯）、创新创业（互联网+、挑战杯）、
 > 商科金融（工行杯、正大杯·市场调查大赛）、外语（全国大学生英语竞赛）、
 > 数学建模、广告设计（大广赛）、电子设计……通通能在这里找到。
 
+## 来源健康检查
+
+使用 Python 3.11+。在独立虚拟环境中运行以下命令。只需静态数据源时可只安装 requirements.txt，赛氪热门榜和竞观动态列表需要浏览器。Windows 已有 Edge 时也会尝试使用。
+
+```bash
+python -m pip install -r requirements-browser.txt
+python -m playwright install chromium
+python main.py --check-sources
+python tests/test_dedup.py
+python -m unittest discover -s tests
+python main.py
+python -m http.server 8080 --bind 127.0.0.1 --directory frontend
+```
+
+访问 http://127.0.0.1:8080/ 。健康检查只读，统计各动态列表中有标题、标识和链接的记录，跨来源去重在后续步骤执行。任意来源返回零条会提示，全部为空则停止发布，保留上次数据。页面显示采集时间和有效来源数。种子数据、官网补充和商科保底不计入动态来源。单文件写入采用同目录替换，多个输出文件不构成事务。
+
+Devpost 只提供提交期限。ICPC 使用年度分站汇总表，日期以主办方公告为准。赛氪热门榜和竞观可能需要 JavaScript，缺少可靠日期时保持空值。Hackalist 接口曾返回 404，DoraHacks 可能连接失败，保留适配器并报告缺失，不绕过站点限制。动态页面改版后优先运行健康检查和离线测试。
+
 ## ✨ 功能特性
 
-- 🤖 **全自动采集**：GitHub Actions 每天定时爬取，无需人工维护
+- 🤖 **全自动采集**：GitHub Actions 每天定时爬取，采集失败时检查工作流日志
 - 📊 **权威母表 + 多源补充**：以**教育部 84 项白名单**为权威锚点（名称/主办天然准确），再叠加赛氪网、我爱竞赛网、竞观 Compass、ICPC、Hackalist、DoraHacks、Devpost、商科/文科专项等来源
-- 🎯 **官网直采截止日期**：对白名单每个官网自动抓取报名截止 / 比赛日期（仅接受 2026–2028 年合法日期），失败则保留基础信息并标「待更新」，绝不丢条目
+- 🎯 **官网直采截止日期**：对白名单每个官网自动抓取报名截止 / 比赛日期（仅接受 本年起三年内合法日期），失败则保留基础信息并标「待更新」，绝不丢条目
 - 🧹 **智能去重 + 置信度**：模糊归一化合并同竞赛不同表述（正大杯↔市场调查等），并为每条标注置信度（官方认证 / 聚合匹配 / 待核实）
 - 🏷️ **分类筛选**：计算机类、创新创业类、商科/金融、外语类、数学类、设计类、电子信息类等（与 crawlers 分类对齐）
 - 🔍 **关键词搜索**：快速找到感兴趣的竞赛
@@ -30,7 +48,7 @@ competition-calendar/
 │   ├── whitelist_84.py        # 教育部 84 项白名单（权威母表，sourceVerified + confidence=high）
 │   ├── official_site_crawler.py  # 官网直采截止日期（requests 抓取 + 日期校验 + 优雅降级）
 │   ├── dedup.py               # 模糊归一化去重 + 别名合并 + 置信度优先合并
-│   ├── saikr.py              # 赛氪网（主数据源，最全，覆盖各学科）
+│   ├── saikr.py              # 赛氪网（支持公开热门榜单）
 │   ├── jingsai52.py          # 我爱竞赛网
 │   ├── jingrace.py           # 竞观 Compass
 │   ├── icpc.py               # ICPC 亚洲区域赛
@@ -89,14 +107,14 @@ Windows 用户直接双击 `启动预览.bat` 即可。
    - 仓库 Actions → 每日竞赛数据更新 → Run workflow
 4. **等待部署完成**，访问地址：`https://你的用户名.github.io/仓库名/`
 
-之后**每天早上 7 点（北京时间）自动更新**，完全不用管。
+之后每天北京时间 7 点计划执行，实际开始时间可能延后。请关注动态来源计数和工作流日志。
 
 ## 📋 支持的数据源
 
 | 数据源 | 覆盖范围 | 类型 | 优先级 |
 |--------|---------|------|--------|
 | 教育部白名单 | 84 项官方权威竞赛 | 种子数据 | ⭐⭐⭐⭐⭐ |
-| 赛氪网 | 国内各类大学生竞赛（最全，含商科/文科） | 网页爬虫 | ⭐⭐⭐⭐⭐ |
+| 赛氪网 | 公开热门竞赛榜单 | 网页爬虫 | ⭐⭐⭐⭐⭐ |
 | 我爱竞赛网 | 国内第二大竞赛聚合平台 | 网页爬虫 | ⭐⭐⭐⭐ |
 | 竞观 Compass | 精选竞赛，有含金量评级 | 网页爬虫 | ⭐⭐⭐ |
 | ICPC 北京总部 | ICPC/CCPC 算法竞赛 | 网页爬虫 | ⭐⭐⭐⭐ |
@@ -116,21 +134,21 @@ def crawl_xxx():
     competitions = []
     # ... 爬取逻辑 ...
     competitions.append({
-        "title": "竞赛名称",
-        "url": "官方链接",
+        "id": "example-contest",
+        "name": "竞赛名称",
+        "officialUrl": "https://example.org/contest",
         "category": "分类（计算机类/创新创业类/商科类/外语类/...）",
         "source": "数据源名称",
         "description": "简介",
         "status": "报名状态",
-        "registration_deadline": "报名截止日期 YYYY-MM-DD",
-        "contest_start": "比赛开始日期 YYYY-MM-DD",
-        "location": "举办地点",
-        "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        "timeline": {"registrationDeadline": None, "competitionDate": None},
+        "location": {"display": "举办地点"},
+        "lastUpdated": datetime.now().date().isoformat()
     })
     return competitions
 ```
 
-然后在 `main.py` 中导入并加入调度即可。若竞赛分类无法自动识别，可在 `crawlers/categories.py` 的 `MASTER_CATEGORY_MAP` 中补充关键词。
+然后在 `main.py` 中导入并加入 `collect_live()` 的 sources 列表。若竞赛分类无法自动识别，可在 `crawlers/categories.py` 的 `MASTER_CATEGORY_MAP` 中补充关键词。
 
 ## ⚙️ 自定义更新时间
 
@@ -151,10 +169,10 @@ schedule:
 ### 常见问题
 
 **Q: 某个数据源爬不到了怎么办？**
-A: 大概率是网站改版了，改一下对应的 CSS 选择器就行，一般 5 分钟搞定。
+A: 先运行 `python main.py --check-sources`。区分网络错误、拒绝访问、页面改版与零条有效数据。不要关闭证书验证。
 
 **Q: 怎么知道爬虫挂了？**
-A: GitHub Actions 跑失败了会发邮件通知你。
+A: 查看页面的来源数和工作流日志。部分来源为空时任务可以成功，但会记录缺失项。
 
 **Q: 爬虫挂了网站会崩吗？**
 A: 不会，网站显示上一次成功的数据，只是不更新而已。

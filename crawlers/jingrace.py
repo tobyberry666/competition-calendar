@@ -1,112 +1,80 @@
-"""
-竞观 Compass 爬虫
-官网：https://www.jingrace.com/
-竞赛信息质量高，有含金量评级
-"""
-import requests
-from bs4 import BeautifulSoup
-import time
+"""竞观 Compass 公开竞赛卡片，优先静态列表。"""
+import re
 from datetime import datetime
 
-from .categories import guess_category
-from .retry import retry_get
-from .seed_data import make_id
-from .saikr import guess_difficulty, guess_subcategory
+import requests
+from bs4 import BeautifulSoup
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Accept-Language": "zh-CN,zh;q=0.9"
-}
+from .rendered import public_link, record, render_cards
+from .retry import retry_get
+
+URL = "https://www.jingrace.com/"
+HEADERS = {"Accept-Language": "zh-CN,zh;q=0.9"}
+DATE = r"\d{4}(?:年\d{1,2}月\d{1,2}日|[./-]\d{1,2}[./-]\d{1,2}(?!\d))"
 
 
 def parse_date(date_str):
-    if not date_str:
-        return None
-    date_str = date_str.strip()
     for fmt in ["%Y.%m.%d", "%Y-%m-%d", "%Y/%m/%d", "%Y年%m月%d日"]:
         try:
-            return datetime.strptime(date_str, fmt).strftime("%Y-%m-%d")
+            return datetime.strptime((date_str or "").strip(), fmt).date().isoformat()
         except ValueError:
             continue
-    return date_str
+    return None
+
+
+def schedule(card, timeline):
+    for item in card.select(".schedule-item"):
+        label = item.select_one(".schedule-label")
+        value = item.select_one(".schedule-value")
+        if not label or not value:
+            continue
+        text = value.get_text(strip=True)
+        if re.search(r"预计|待定|暂定|各校不同|以通知为准", text):
+            continue
+        if label.get_text(strip=True) == "报名":
+            match = re.match(r"(?:全国)?(?:报名)?截止(?:时间)?[：:\s]*(" + DATE + ")", text)
+            if match:
+                timeline["registrationDeadline"] = parse_date(match[1])
+        elif label.get_text(strip=True) == "比赛":
+            match = re.match(r"(?:(?:比赛|初赛|开赛)[：:\s]+)?(" + DATE + ")", text)
+            if match:
+                timeline["competitionDate"] = parse_date(match[1])
+
+
+def parse_cards(html):
+    soup = BeautifulSoup(html, "html.parser")
+    items = soup.select(".competition-card, .race-item, .contest-item, .card-item")
+    if not items:
+        items = soup.select("[class*=card]")
+    rows = {}
+    for item in items:
+        heading = item.select_one(".card-title") or item.select_one("h2, h3, .title, a")
+        title = heading.get_text(strip=True) if heading else ""
+        if not 4 <= len(title) <= 150 or title in rows:
+            continue
+        anchor = item.select_one("a.btn-primary[href]") or item.select_one("a[href]")
+        link = public_link(URL, anchor.get("href") if anchor else "")
+        desc = item.select_one(".card-desc") or item
+        row = record(title, link, "竞观Compass", desc.get_text(" ", strip=True))
+        schedule(item, row["timeline"])
+        rows[title] = row
+    return list(rows.values())
 
 
 def crawl_jingrace():
-    """爬取竞观Compass竞赛列表"""
-    url = "https://www.jingrace.com/"
-    competitions = []
-
     try:
-        resp = retry_get(url, headers=HEADERS, timeout=10)
-        resp.encoding = "utf-8"
-        soup = BeautifulSoup(resp.text, "html.parser")
-
-        # 尝试多种选择器匹配竞赛卡片
-        items = soup.select(".competition-card, .race-item, .contest-item, .card-item")
-
-        # 如果没找到，尝试通用列表项
-        if not items:
-            items = soup.select("[class*=card]")
-
-        for item in items[:30]:  # 限制数量避免抓到无关的
-            try:
-                title_elem = item.select_one("h2, h3, .title, a")
-                if not title_elem:
-                    continue
-
-                title = title_elem.get_text(strip=True)
-                if len(title) < 4 or len(title) > 50:
-                    continue
-
-                link_elem = item.select_one("a")
-                link = link_elem.get("href", "") if link_elem else ""
-                if link and not link.startswith("http"):
-                    link = "https://www.jingrace.com" + link
-
-                # 提取所有文本
-                all_text = item.get_text(" ", strip=True)
-
-                comp_id = make_id(title)
-                subcats = guess_subcategory(title)
-
-                competition = {
-                    "id": comp_id,
-                    "name": title,
-                    "category": guess_category(title),
-                    "subcategory": subcats,
-                    "organizer": "",
-                    "location": {"province": "", "city": "", "display": ""},
-                    "timeline": {
-                        "registrationStart": None,
-                        "registrationDeadline": None,
-                        "submissionDeadline": None,
-                        "competitionDate": None,
-                        "resultDate": None
-                    },
-                    "description": all_text[:200] if all_text else "",
-                    "officialUrl": link if link else "https://www.jingrace.com/",
-                    "source": "竞观Compass",
-                    "sourceVerified": False,
-                    "lastUpdated": datetime.now().strftime("%Y-%m-%d"),
-                    "difficulty": guess_difficulty(title),
-                    "prize": "",
-                    "region": "",
-                    "status": "敬请关注"
-                }
-                competitions.append(competition)
-            except Exception:
-                continue
-
-        print(f"[竞观Compass] 爬取到 {len(competitions)} 条")
-        time.sleep(1)
-
-    except Exception as e:
-        print(f"[竞观Compass] 爬取失败: {e}")
-
-    return competitions
+        response = retry_get(URL, headers=HEADERS, timeout=10)
+        response.encoding = "utf-8"
+        rows = parse_cards(response.text)
+        if not rows:
+            rows = parse_cards(render_cards(URL, ".competition-card .card-title"))
+        print(f"[竞观Compass] 爬取到 {len(rows)} 条")
+        return rows
+    except requests.RequestException as exc:
+        print(f"[竞观Compass] 爬取失败: {exc}")
+        return []
 
 
 if __name__ == "__main__":
-    data = crawl_jingrace()
-    for item in data[:5]:
+    for item in crawl_jingrace()[:5]:
         print(item["name"])
