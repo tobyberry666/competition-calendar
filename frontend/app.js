@@ -82,6 +82,7 @@
                 difficulty: ({ Beginner: '入门', Intermediate: '中级', Advanced: '高级' })[c.difficulty] || c.difficulty,
                 subcategory: Array.isArray(c.subcategory) ? c.subcategory : [],
                 originalUrl: /^https?:\/\//i.test(c.originalUrl) ? c.originalUrl : '',
+                fallbackUrl: /^https:\/\/(www\.mlh\.com|ethglobal\.com)\//i.test(c.fallbackUrl) ? c.fallbackUrl : '',
                 timelineSource: /^https?:\/\//i.test(c.timelineSource) ? c.timelineSource : '',
                 officialUrl: /^https?:\/\//i.test(c.officialUrl) ? c.officialUrl : '',
                 timeline: c.timeline || {},
@@ -520,6 +521,7 @@
 
                 <div class="detail-actions">
                     ${comp.originalUrl ? `<a href="${esc(comp.originalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">原站（可能受限）</a>` : ''}
+                    ${comp.fallbackUrl && comp.fallbackUrl !== comp.officialUrl ? `<a href="${esc(comp.fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">官方活动日历</a>` : ''}
                     ${comp.timelineSource ? `<a href="${esc(comp.timelineSource)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">日程出处</a>` : ''}
                     ${comp.officialUrl ? `<a href="${esc(comp.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🔗 ${comp.linkKind === 'reference' ? '查阅参考资料' : comp.linkKind === 'calendar' ? '查看活动日历' : '查看来源'}</a>` : ''}
                     <button class="btn btn-outline ${favClass}" onclick="window._toggleFav(event,'${esc(comp.id)}')">${favStar} 收藏</button>

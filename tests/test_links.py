@@ -121,3 +121,13 @@ class LinkChecks(unittest.TestCase):
         self.assertEqual(row["officialUrl"], entry.reference)
         self.assertEqual(row["linkKind"], "reference")
         self.assertEqual(stats["fixed"], 1)
+
+    def test_restricted_browser_and_unreachable_first_reference(self):
+        name = "全国大学生机器人大赛-RoboTac"
+        entry = LINKS[name]
+        row = event(entry.official, name)
+        with patch.object(links, "probe", side_effect=lambda u: "dns" if u == entry.reference else "ok"):
+            links.validate_and_discover_urls([row])
+        self.assertEqual(row["originalUrl"], entry.official)
+        self.assertEqual(row["officialUrl"], entry.alternate)
+        self.assertTrue(entry.alternate.startswith("https://"))

@@ -125,6 +125,7 @@ LINKS = {
         prefer_reference=True,
         official="https://www.robotac.cn/",
         reference="https://cxcy.lzxk.edu.cn/info/1091/1868.htm",
+        alternate="https://www.njit.edu.cn/info/1042/27980.htm",
     ),
     "世界技能大赛中国选拔赛": Entry(
         reference="https://chinajob.mohrss.gov.cn/h5/c/2026-10-22/625753.shtml",
