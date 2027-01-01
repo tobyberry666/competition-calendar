@@ -1,28 +1,34 @@
 {
-  "updated_at": "2027-01-01 08:30:23",
-  "total": 207,
+  "updated_at": "2027-01-01 08:46:18",
+  "total": 229,
   "source_counts": {
     "赛氪": 50,
     "我爱竞赛网": 45,
     "竞观": 85,
     "ICPC": 9,
-    "Hackalist": 0,
-    "DoraHacks": 0,
+    "MLH": 24,
+    "ETHGlobal": 4,
     "Devpost": 9
+  },
+  "link_counts": {
+    "total": 229,
+    "ok": 195,
+    "fixed": 27,
+    "failed": 7
   },
   "categories": {
     "外语类": 29,
-    "计算机类": 32,
-    "创新创业类": 33,
+    "计算机类": 59,
+    "创新创业类": 32,
     "电子信息类": 5,
     "数学类": 6,
     "化工类": 2,
-    "设计类": 15,
+    "设计类": 14,
     "商科类": 5,
-    "其他": 58,
+    "其他": 56,
     "科技类": 7,
     "机械类": 2,
-    "技能类": 8,
+    "技能类": 7,
     "文体类": 3,
     "学科类": 2
   },
@@ -56,7 +62,10 @@
       "prize": "",
       "region": "regional",
       "status": "已截止",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "蓝桥杯软件和信息技术专业人才大赛",
@@ -87,7 +96,10 @@
       "prize": "",
       "region": "regional",
       "status": "已截止",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生英语竞赛-neccs",
@@ -118,7 +130,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "挑战杯课外学术科技作品竞赛",
@@ -149,7 +164,10 @@
       "prize": "",
       "region": "national",
       "status": "已截止",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "西门子杯中国智能制造挑战赛",
@@ -180,7 +198,10 @@
       "prize": "",
       "region": "national",
       "status": "已截止",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国电机工程学会杯-全国大学生电工数学建模竞赛-电工杯",
@@ -211,7 +232,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生信息安全竞赛",
@@ -234,7 +258,7 @@
         "resultDate": null
       },
       "description": "全国大学生信息安全竞赛由教育部高等学校网络空间安全专业教学指导委员会主办，始创于2008年，2026年举办第十八届。竞赛设有作品赛（提交信息安全创新作品，含安全系统/工具/方案等）和创新实践技能赛（CTF夺旗+网络攻防对抗）两条赛道。作品赛每队不超过4人，技能赛每队3-5人。技能赛内容涵盖Web安全、二进制安全（PWN/Reverse）、密码学（Crypto）、渗透测试、取证分析（Forensic/Misc）等方向。采用初赛（线上方案评审或线上CTF）→决赛（现场答辩或线下AWD攻防对抗）两级赛制。每年吸引全国500余所高校、超5000支队伍参赛。入选教育部全国普通高校大学生竞赛目录。比赛现场采用AWD（Attack With Defense）模式，队伍需同时加固己方服务器并攻击对手，对综合安全能力要求极高。获奖证书是网络安全行业（奇安信/深信服/360等）招聘的核心加分项，金牌选手常获高薪安全研究员offer。",
-      "officialUrl": "http://www.ciscn.cn",
+      "officialUrl": "https://cybersec.xjtu.edu.cn/info/1017/2212.htm",
       "source": "教育部白名单 + 教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "lastUpdated": "2027-01-01",
@@ -242,7 +266,10 @@
       "prize": "",
       "region": "national",
       "status": "已截止",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "全国大学生光电设计竞赛",
@@ -265,7 +292,7 @@
         "resultDate": null
       },
       "description": "全国大学生光电设计竞赛由中国光学学会主办，始创于2008年，2026年举办第十届。竞赛以\"光联万物、智创未来\"为主题，要求参赛队设计并制作光电系统或装置，解决实际工程或科学问题。涵盖光学设计与制造、光电子技术、激光技术、红外技术、光电检测、光通信、光电成像、光信息处理等方向。每队2-3人，须来自同一学校。提交材料包括作品实物、设计报告和演示视频。采用初赛（线上评审）→决赛（现场演示+答辩）两级赛制。每年吸引全国200余所光电类高校参赛。赛题由专家委员会在赛前发布，分为命题赛和自主选题赛。现场评审专家重点考察作品的功能实现度、技术创新性和工程实用性。全国总决赛一般在暑期举行。推荐使用Zemax、LightTools、COMSOL等光学设计软件。是全国光电信息科学与工程专业最具权威性的国家级学科竞赛，获奖证书在光电和半导体行业就业中有重要加分。",
-      "officialUrl": "https://www.optics.sjtu.edu.cn/",
+      "officialUrl": "https://gd.moocollege.com/",
       "source": "教育部白名单 + 教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "lastUpdated": "2027-01-01",
@@ -273,7 +300,10 @@
       "prize": "",
       "region": "national",
       "status": "已截止",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生化工设计竞赛",
@@ -296,7 +326,7 @@
         "resultDate": null
       },
       "description": "全国大学生化工设计竞赛由中国化工学会主办，始创于2007年，2026年举办第二十届。竞赛以\"创新、绿色、低碳\"为导向，每年2-3月由组委会发布赛题（如年产X万吨某化工产品的工艺设计），参赛队在4-5个月内完成一个完整的化工项目设计。每队不超过5人，须来自同一学校。设计内容涵盖：工艺流程选择与论证、物料衡算和能量衡算、设备选型与设计、车间/工厂布置、经济评价、环境影响评价、安全与自动控制等。提交设计说明书（80-150页）+工艺流程图（PFD）+管道仪表图（P&ID）+设备总装图+车间布置图。采用赛区初赛→全国总决赛两级赛制。每年吸引全国400余所高校、超2000支队伍参赛。核心工具：Aspen Plus（流程模拟）、AutoCAD（工程制图）。是全国化工类专业规模最大、专业度最高的国家级学科竞赛。",
-      "officialUrl": "https://chemyjs.com/",
+      "officialUrl": "https://iche.zju.edu.cn/",
       "source": "教育部白名单 + 教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "lastUpdated": "2027-01-01",
@@ -304,7 +334,10 @@
       "prize": "",
       "region": "national",
       "status": "已截止",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国国际大学生创新大赛",
@@ -335,7 +368,10 @@
       "prize": "",
       "region": "national",
       "status": "已截止",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "network",
+      "primaryStatus": "network"
     },
     {
       "id": "全国大学生广告艺术大赛",
@@ -365,7 +401,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生数学建模竞赛",
@@ -396,7 +435,10 @@
       "prize": "",
       "region": "regional",
       "status": "报名中",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc亚洲区域赛",
@@ -428,7 +470,10 @@
       "prize": "",
       "region": "regional",
       "status": "报名中",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "工行杯-全国大学生金融科技创新大赛",
@@ -458,7 +503,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生数学竞赛",
@@ -489,7 +537,10 @@
       "prize": "",
       "region": "regional",
       "status": "即将开始",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "外研社国才杯全国英语演讲大赛",
@@ -521,7 +572,10 @@
       "prize": "",
       "region": "national",
       "status": "未开始",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-西安站",
@@ -553,7 +607,10 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-成都站",
@@ -585,7 +642,10 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-武汉站",
@@ -617,7 +677,10 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-南京站",
@@ -649,7 +712,10 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-沈阳站",
@@ -681,7 +747,10 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生市场调查与分析大赛",
@@ -704,7 +773,7 @@
         "resultDate": null
       },
       "description": "全国大学生市场调查与分析大赛由中国商业统计学会主办，始创于2010年，2026年举办第十六届。竞赛分知识赛（个人在线考试，考察市场调查专业知识，60分及格）和实践赛（团队项目）两个阶段。实践赛要求团队完成真实市场调查项目：方案设计→问卷/访谈→数据采集→统计分析→报告撰写→答辩。每队3-5人，须来自同一学校，鼓励跨专业组队（数据分析+方案策划+答辩展示）。有效样本量一般要求≥200份。推荐使用SPSS/R/Python进行描述统计、t检验、方差分析、回归分析、因子分析等。采用校赛（4月）→省赛（5月）→国赛（6月）三级赛制。每年吸引全国1000余所高校、超10万名学生参赛。大赛选题通常关注社会热点和消费趋势，是全国经管类规模最大的实践型学科竞赛，获奖证书在快消、咨询、互联网等行业求职中有重要加分。",
-      "officialUrl": "https://www.chinastatistics.org/",
+      "officialUrl": "https://jwc.cufe.edu.cn/info/1101/8225.htm",
       "source": "教育部白名单 + 教育部白名单(84项) + 竞观Compass + 商科文科爬虫·保底清单",
       "sourceVerified": true,
       "lastUpdated": "2027-01-01",
@@ -713,7 +782,10 @@
       "region": "national",
       "status": "未开始",
       "confidence": "high",
-      "timelineSource": "https://www.china-cssc.org/list-550-1.html"
+      "timelineSource": "https://www.china-cssc.org/list-550-1.html",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-上海站",
@@ -745,7 +817,10 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国国际-互联网-大学生创新创业大赛",
@@ -775,7 +850,10 @@
       "difficulty": "Intermediate",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "network",
+      "primaryStatus": "network"
     },
     {
       "id": "ncevc-12月18日截止-2026年第六届大学生英语词汇竞赛报名通知",
@@ -806,7 +884,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-南昌站",
@@ -838,7 +919,10 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国大学生服务外包创新创业大赛",
@@ -868,7 +952,10 @@
       "difficulty": "Intermediate",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "普通话-榜单赛事-2026年第五届大学生普通话大赛报名通知",
@@ -897,7 +984,115 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "br-beufhx-10-0",
+      "name": "BrébeufHx 10.0",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Montreal, Quebec"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-08",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://brebeufhackathon.com/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=Br%C3%A9beufHx%2010.0",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "hack-canada-2027",
+      "name": "Hack Canada 2027",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Toronto, Ontario"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-08",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://hackcanada.org",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=Hack%20Canada%202027",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "shehacks-11",
+      "name": "SheHacks+ 11",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "London, Ontario"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-08",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://www.shehacks.ca/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=SheHacks%2B%2011",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-香港站",
@@ -929,7 +1124,115 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "deltahacks",
+      "name": "DeltaHacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Hamilton, Ontario"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-09",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://www.deltahacks.com/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=DeltaHacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "defy-27",
+      "name": "DeFy'27",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Chennai, Tamil Nadu"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-09",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://defy.daocommunity.in",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=DeFy%2727",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "sb-hacks-xiii",
+      "name": "SB Hacks XIII",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Isla Vista, CA"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-09",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://sbhacks.com/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=SB%20Hacks%20XIII",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "词汇大赛-报名即刻答题领证书-2026年第八届全国高校创新英语挑战赛-nciecc-英语词汇赛",
@@ -960,7 +1263,360 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "techacks-5-0",
+      "name": "Techacks 5.0",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Rajpura, Punjab"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-15",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://techacks.tech",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=Techacks%205.0",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "uofthacks",
+      "name": "UofTHacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Toronto, Ontario"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-15",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://uofthacks.com/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=UofTHacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "uottahack-9",
+      "name": "uOttaHack 9",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Ottawa, Ontario "
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-15",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://2027.uottahack.ca/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=uOttaHack%209",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "cruzhacks",
+      "name": "Cruzhacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Santa Cruz, California"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-15",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://cruzhacks.com",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=Cruzhacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "dragonhacks",
+      "name": "DragonHacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Philadelphia, Pennsylvania"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-16",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://dragonhacks.xyz",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=DragonHacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "datahacks",
+      "name": "DataHacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "La Jolla, California"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-16",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://datahacks.ds3ucsd.com",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=DataHacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "mchacks-14",
+      "name": "McHacks 14",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Montreal, Quebec"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-16",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://mchacks.ca/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=McHacks%2014",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "nwhacks",
+      "name": "nwHacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Vancouver, British Columbia"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-16",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://nwhacks.io/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=nwHacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "qwer-hacks",
+      "name": "QWER Hacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Los Angeles, CA"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-16",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://www.qwerhacks.com/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=QWER%20Hacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "hackbi-x",
+      "name": "HackBI X",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Alexandria, Virginia"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-16",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://hackbi.org/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=HackBI%20X",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生电子商务三创赛",
@@ -992,7 +1648,150 @@
       "region": "national",
       "status": "敬请关注",
       "confidence": "high",
-      "timelineSource": "https://www.52jingsai.com/article-24180-1.html"
+      "timelineSource": "https://www.52jingsai.com/article-24180-1.html",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "lnmhacks-9-0",
+      "name": "LNMHacks 9.0",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Jaipur, Rajasthan"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-22",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://lnmhacks.live",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=LNMHacks%209.0",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "hoya-hacks",
+      "name": "Hoya Hacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Washington, DC"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-22",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://www.hoyahacks.com/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=Hoya%20Hacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "boilermake-xiv",
+      "name": "Boilermake XIV",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "West Lafayette, Indiana"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-22",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://boilermake.org/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=Boilermake%20XIV",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "technova",
+      "name": "TechNova",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Waterloo, Ontario"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-22",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://itstechnova.org/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=TechNova",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "icpc国际大学生程序设计竞赛亚洲区域赛-杭州-ec-final-站",
@@ -1024,7 +1823,150 @@
       "prize": "",
       "region": "regional",
       "status": "以分站公告为准",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "innerve-11-0",
+      "name": "Innerve 11.0",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Pune, maharashtra"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-29",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://www.innerve.tech/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=Innerve%2011.0",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "ellehacks",
+      "name": "ElleHacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "North York, Ontario"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-29",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://ellehacks.com/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=ElleHacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "qhacks",
+      "name": "QHacks",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Kingston, Ontario"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-29",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://qhacks.io",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=QHacks",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "hackhive",
+      "name": "HackHive",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "Oshawa, Ontario"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-01-29",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://www.hackhive.ca/",
+      "source": "MLH",
+      "fallbackUrl": "https://www.mlh.com/seasons/2027/events/#:~:text=HackHive",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "报名开启-第三届青年绿色科技创新大赛",
@@ -1053,7 +1995,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "大英赛报名-2027年全国大学生英语竞赛报名通知",
@@ -1084,7 +2029,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "榜单竞赛-第十届中国高校智能机器人创意大赛-1号通知",
@@ -1115,7 +2063,45 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "ethglobal-cannes-2027",
+      "name": "ETHGlobal Cannes 2027",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "ETHGlobal",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": ""
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-04-14",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://ethglobal.com/events#:~:text=ETHGlobal%20Cannes%202027",
+      "source": "ETHGlobal",
+      "fallbackUrl": "https://ethglobal.com/events#:~:text=ETHGlobal%20Cannes%202027",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "calendar",
+      "linkStatus": "ok",
+      "primaryStatus": "http-500"
     },
     {
       "id": "中国大学生计算机设计大赛",
@@ -1147,7 +2133,151 @@
       "region": "national",
       "status": "即将开始",
       "confidence": "high",
-      "timelineSource": "https://jsjds.blcu.edu.cn"
+      "timelineSource": "https://jsjds.blcu.edu.cn",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "未来设计师-全国高校数字艺术设计大赛",
+      "name": "未来设计师·全国高校数字艺术设计大赛",
+      "category": "设计类",
+      "subcategory": [],
+      "organizer": "工业和信息化部人才交流中心",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": "全国"
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-05-05",
+        "resultDate": null
+      },
+      "description": "未来设计师·全国高校数字艺术设计大赛（NCDA）始创于2012年，由工信部人才交流中心主办，2026年举办第十四届。大赛秉承\"设计为人民服务，培养未来设计师\"的宗旨，设置非命题赛道（自由创作，20余类别）、产教融合/创新创业赛道（地方政府/企业命题）、公益赛道（联合国可持续发展目标、乡村振兴）和挑战赛道（线下计时AI创作）。每年吸引大量高校学生参赛，涵盖视觉传达、数字插画、交互设计、人居环境、工业产品、时尚设计、游戏艺术、数字音乐、AIGC、陶瓷艺术与科技、未来戏剧等前沿方向。大赛设校赛→省赛→国赛三级评审体系，国赛一等奖获奖比例较低。NCDA强调艺术与科技融合，是中国数字艺术设计领域参赛规模较大、方向较全的国家级学科竞赛之一。",
+      "officialUrl": "https://www.ncda.org.cn/",
+      "source": "教育部白名单(84项) + 竞观Compass",
+      "sourceVerified": true,
+      "whitelistRank": 34,
+      "confidence": "high",
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Beginner",
+      "prize": "",
+      "region": "national",
+      "status": "即将开始",
+      "alternateIds": [
+        "未来设计师-全国高校数字艺术设计大赛-ncda"
+      ],
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
+      "id": "ethglobal-new-york-2027",
+      "name": "ETHGlobal New York 2027",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "ETHGlobal",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": ""
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-06-14",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://ethglobal.com/events#:~:text=ETHGlobal%20New%20York%202027",
+      "source": "ETHGlobal",
+      "fallbackUrl": "https://ethglobal.com/events#:~:text=ETHGlobal%20New%20York%202027",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "calendar",
+      "linkStatus": "ok",
+      "primaryStatus": "http-500"
+    },
+    {
+      "id": "ethglobal-tokyo-2027",
+      "name": "ETHGlobal Tokyo 2027",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "ETHGlobal",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": ""
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-08-23",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://ethglobal.com/events#:~:text=ETHGlobal%20Tokyo%202027",
+      "source": "ETHGlobal",
+      "fallbackUrl": "https://ethglobal.com/events#:~:text=ETHGlobal%20Tokyo%202027",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "calendar",
+      "linkStatus": "ok",
+      "primaryStatus": "http-500"
+    },
+    {
+      "id": "ethglobal-lisbon-2027",
+      "name": "ETHGlobal Lisbon 2027",
+      "category": "计算机类",
+      "subcategory": [
+        "黑客松"
+      ],
+      "organizer": "ETHGlobal",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": ""
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": "2027-10-14",
+        "resultDate": null
+      },
+      "description": "",
+      "officialUrl": "https://ethglobal.com/events#:~:text=ETHGlobal%20Lisbon%202027",
+      "source": "ETHGlobal",
+      "fallbackUrl": "https://ethglobal.com/events#:~:text=ETHGlobal%20Lisbon%202027",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "未开始",
+      "confidence": "medium",
+      "linkKind": "calendar",
+      "linkStatus": "ok",
+      "primaryStatus": "http-500"
     },
     {
       "id": "全国大学生电子设计竞赛",
@@ -1178,7 +2308,10 @@
       "prize": "",
       "region": "regional",
       "status": "偶数年",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生机械创新设计大赛",
@@ -1201,7 +2334,7 @@
         "resultDate": null
       },
       "description": "全国大学生机械创新设计大赛由教育部高等学校机械学科教学指导委员会主办，始创于2004年，每两年举办一届，2026年举办第十二届。第十二届大赛主题为\"灵巧·智能，美好生活\"，常规赛内容为设计与制作特定水产品初加工机械、叶菜洁净化处理包装一体化机械、高性能仿生蝴蝶。参赛队需完成机械创新设计，并制作出实物样机或可演示模型，不能仅停留在设计图纸阶段。每队通常不超过5人，须来自同一学校，设1-2名指导教师。采用校赛/校内选拔、赛区评审、全国决赛等环节，具体节点以第十二届官网和各赛区通知为准。评审标准涵盖选题价值、机械创新性、结构可靠性、制作工艺质量和现场演示答辩表现。大赛特别强调机械原理、工程实现与真实应用场景结合，是机械类学生展示设计制造能力的重要赛事。",
-      "officialUrl": "https://www.mechinnovation.cn/",
+      "officialUrl": "https://umic.moocollege.com/",
       "source": "教育部白名单 + 教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "lastUpdated": "2027-01-01",
@@ -1209,7 +2342,10 @@
       "prize": "",
       "region": "national",
       "status": "偶数年",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生工程训练综合能力竞赛",
@@ -1240,7 +2376,10 @@
       "prize": "",
       "region": "national",
       "status": "奇数年",
-      "confidence": "high"
+      "confidence": "high",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "挑战杯-中国大学生创业计划大赛",
@@ -1270,7 +2409,10 @@
       "difficulty": "Intermediate",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国大学生医学技术技能大赛",
@@ -1291,7 +2433,7 @@
         "resultDate": null
       },
       "description": "中国大学生医学技术技能大赛由教育部主办，始创于2010年，2026年举办第十二届。大赛以\"崇医德、精医术、铸仁心\"为宗旨，是全国医学教育领域规模最大、水平最高的临床技能竞赛。设置临床医学（五年制/5+3一体化）、中医学、预防医学、护理学、口腔医学等赛道，各赛道独立比赛和评奖。每校每个赛道限报1支队伍，每队3-4人。竞赛采用三级赛制：校赛（理论测试）→分区赛（OSCE多站式技能考核，涵盖病史采集、体格检查、急救技能、无菌操作、穿刺等）→国赛（综合技能考核+病例分析答辩）。评分标准覆盖操作规范性、无菌观念、临床思维和人文关怀。全国200余所医学院校参赛，被誉为\"医学生的奥林匹克\"。获奖证书是临床医学专业住院医师规范化培训面试的重要加分项。",
-      "officialUrl": "https://www.medu.edu.cn",
+      "officialUrl": "https://lcyxy1.yangtzeu.edu.cn/info/1216/3458.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 7,
@@ -1300,7 +2442,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "全国大学生结构设计竞赛",
@@ -1330,7 +2475,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生智能汽车竞赛",
@@ -1360,7 +2508,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生物流设计大赛",
@@ -1390,7 +2541,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "外研社全国大学生英语系列赛",
@@ -1420,7 +2574,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "两岸新锐设计竞赛-华灿奖",
@@ -1441,7 +2598,7 @@
         "resultDate": null
       },
       "description": "两岸新锐设计竞赛·华灿奖由中华中山文化交流协会等机构主办，始创于2014年。华灿奖以\"融·合\"为理念，面向海峡两岸暨港澳地区高校学生及45岁以下青年设计师，是促进两岸设计文化交流的重要平台。近届赛事设有视觉传达设计、产品设计、环境设计、数字媒体设计、工艺美术等类别，个人或团队均可参赛。官网目前可查到的是第十届华灿奖2025年赛程；截至当前核对时，新一届2026征集安排尚未见明确发布，建议关注官网通知后再报名。华灿奖不仅是设计竞赛，更是两岸青年文化交流的重要纽带，在设计学科保研和留学申请中具有一定参考价值。",
-      "officialUrl": "https://www.huacanjiang.com",
+      "officialUrl": "https://jwc.zafu.edu.cn/info/1012/9943.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 16,
@@ -1450,7 +2607,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "全国大学生创新创业训练计划年会展示",
@@ -1480,7 +2640,10 @@
       "difficulty": "Intermediate",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生机器人大赛",
@@ -1510,7 +2673,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生先进成图技术与产品信息建模创新大赛",
@@ -1540,7 +2706,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国三维数字化创新设计大赛",
@@ -1570,7 +2739,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国高校计算机大赛",
@@ -1591,7 +2763,7 @@
         "resultDate": null
       },
       "description": "中国高校计算机大赛由教育部高等学校计算机类专业教学指导委员会等联合主办，始创于2016年，2026年举办第十一届。大赛并非单一赛事，而是由多个独立模块组成的\"竞赛矩阵\"：大数据挑战赛（数据挖掘与算法）、人工智能创意赛（AI应用创新）、网络技术挑战赛（网络攻防与设计）、移动应用创新赛（iOS/Android开发）、微信小程序应用开发赛（微信生态开发）、计算机系统能力大赛（CPU/OS/编译器设计）等。各模块独立组织、独立评奖，参赛者可按技术方向选择。部分模块为个人赛，部分为团队赛（2-5人）。采用初赛→决赛两级赛制（各模块赛程不同）。每年吸引全国1000余所高校、超10万名学生参赛。各模块由华为、Apple、腾讯等企业深度参与命题和评审，获奖证书在对应技术领域的就业中具有高度认可。是覆盖计算机全栈技术领域的最综合性国家级赛事群。",
-      "officialUrl": "https://www.c4best.cn",
+      "officialUrl": "https://jsjkx.wust.edu.cn/info/1821/38052.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 26,
@@ -1600,7 +2772,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "米兰设计周-中国高校设计学科师生优秀作品展",
@@ -1630,7 +2805,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生地质技能竞赛",
@@ -1660,7 +2838,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生集成电路创新创业大赛",
@@ -1690,7 +2871,10 @@
       "difficulty": "Intermediate",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生金相技能大赛",
@@ -1711,7 +2895,7 @@
         "resultDate": null
       },
       "description": "全国大学生金相技能大赛由教育部高等学校材料类专业教学指导委员会主办，始创于2012年，2026年举办第十四届。竞赛以\"以赛促教、以赛促学、以赛促改\"为宗旨，要求在限定时间内完成金属样品制备和显微组织分析——磨光（多道砂纸由粗到细）、抛光、化学腐蚀、显微镜观察和显微组织识别分析。个人赛形式，每位选手独立完成全部操作并提交最终样品和金相照片。采用校赛（5-6月预赛）→国赛（7-8月）两级赛制。国赛分初赛和决赛两轮，选手须在约45分钟内完成样品制备的全流程。评判核心为样品制备质量（磨光平整度40%、抛光亮度、腐蚀均匀性）和显微组织识别准确度。每年吸引全国500余所材料类高校、超3万名学生参加校赛选拔。大赛被誉为\"金相界的奥林匹克\"，获奖证书在金属材料、机械制造和质检行业具有广泛认可度，是材料类专业最具影响力的实验技能竞赛。",
-      "officialUrl": "https://www.jinxiangjingsai.com",
+      "officialUrl": "https://www.cmse.sdu.edu.cn/info/1630/28255.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 32,
@@ -1720,37 +2904,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
-    },
-    {
-      "id": "未来设计师-全国高校数字艺术设计大赛",
-      "name": "未来设计师·全国高校数字艺术设计大赛",
-      "category": "设计类",
-      "subcategory": [],
-      "organizer": "工业和信息化部人才交流中心",
-      "location": {
-        "province": "",
-        "city": "",
-        "display": "全国"
-      },
-      "timeline": {
-        "registrationStart": null,
-        "registrationDeadline": null,
-        "submissionDeadline": null,
-        "competitionDate": null,
-        "resultDate": null
-      },
-      "description": "教育部《2023 全国普通高校大学生竞赛分析报告》认可赛事（白名单第 34 项）。",
-      "officialUrl": "",
-      "source": "教育部白名单(84项)",
-      "sourceVerified": true,
-      "whitelistRank": 34,
-      "confidence": "high",
-      "lastUpdated": "2027-01-01",
-      "difficulty": "Beginner",
-      "prize": "",
-      "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "全国周培源大学生力学竞赛",
@@ -1771,7 +2928,7 @@
         "resultDate": null
       },
       "description": "全国周培源大学生力学竞赛由教育部高等学校力学基础课程教学指导委员会和中国力学学会联合主办，始创于1988年（以周培源先生命名），2026年举办第十四届。竞赛分个人赛（理论力学+材料力学，闭卷笔试）和团体赛（力学综合实验/设计制作+现场答辩）两个赛程。个人赛通常在5月全国统一举行，报名参赛人数众多，覆盖面广；团体赛由个人赛成绩优异者组队参加（每队3人），通常在8月举行。个人赛考试大纲涵盖工程力学（理论力学和材料力学）的本科核心教学内容。团体赛将理论与实验结合，考察综合解决工程力学问题的能力。采用个人赛全国统考→团体赛邀请制两级模式。每年吸引全国300余所理工科高校、超3万名学生参加个人赛。竞赛以周培源先生\"严谨、求实、创新\"的学术精神为指导，获奖证书在航空航天、汽车、土木和机械工程等行业的保研和就业中具有极高认可度。是中国力学界历史最悠久、学术权威性最高的学科竞赛。",
-      "officialUrl": "https://www.cstam.org.cn",
+      "officialUrl": "http://zpy.cstam.org.cn/index.aspx",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 35,
@@ -1780,7 +2937,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国大学生机械工程创新创意大赛",
@@ -1810,7 +2970,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "downgrade",
+      "primaryStatus": "downgrade"
     },
     {
       "id": "中国机器人大赛暨robocup机器人世界杯中国赛",
@@ -1840,7 +3003,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国软件杯-大学生软件设计大赛",
@@ -1861,7 +3027,7 @@
         "resultDate": null
       },
       "description": "\"中国软件杯\"大学生软件设计大赛由工信部和教育部联合主办，始创于2011年，2026年举办第十五届。大赛以\"政府指导、企业出题、高校参与、专家评审、育才选才\"为模式，是全国唯一由工信部和教育部两大部委联合主办的软件设计竞赛。企业（华为、中软国际、东软等）发布真实软件需求和项目问题，学生团队响应命题提交软件系统。赛题涵盖云计算、大数据、人工智能、区块链、工业互联网、移动应用等前沿技术方向。每队1-5人，须来自同一学校。提交材料包括可运行软件系统、技术方案和演示视频。采用初赛（线上评审）→决赛（现场答辩+系统演示）两级赛制。每年吸引全国600余所高校、超2万支队伍参赛。大赛与软件行业需求高度对接，获奖作品常被命题企业直接采用，获奖选手在企业招聘中获免笔试或直通面试资格，被誉为软件行业的\"黄埔军校\"。",
-      "officialUrl": "https://www.cnsoftbei.com",
+      "officialUrl": "https://jwc.swjtu.edu.cn/vatuu/WebAction?newsId=7B02FB387DCB9620&setAction=newsDetail&viewType=web",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 38,
@@ -1870,7 +3036,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "timeout"
     },
     {
       "id": "中美青年创客大赛",
@@ -1891,7 +3060,7 @@
         "resultDate": null
       },
       "description": "中美青年创客大赛由教育部主办，始创于2014年，是中美人文交流高层磋商机制的重要成果之一，2026年举办第十一届。大赛以\"共创未来\"为主题，中美两国青年组队参赛（也可国内独立组队），围绕社会创新和可持续发展方向，在限定时间内完成创意到原型制作的全过程。要求制作可演示的产品原型（不限于智能硬件/软件应用/服务系统等）。每队2-5人，须含至少1名在读学生。比赛形式：赛区选拔（线上方案提交或线下Hackathon）→全国总决赛（线下创客马拉松，通常48-72小时）。总决赛现场提供3D打印机、激光切割机、Arduino/Raspberry Pi等设备和工具。评审侧重创新性、社会价值和原型完成度。每年吸引中美两国200余所高校参与。大赛冠军队伍有机会赴美参加中美创客交流活动。\"创客\"（Maker）文化是大赛的核心基因——强调动手做（Make）、开源分享和跨界协作，获奖经历在创新型企业就业中具有独特加分。",
-      "officialUrl": "https://www.makercompetition.cn",
+      "officialUrl": "https://www.jwc.ynu.edu.cn/info/1009/4292.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 39,
@@ -1900,7 +3069,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "睿抗机器人开发者大赛-raicom",
@@ -1930,7 +3102,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "大唐杯-全国大学生新一代信息通信技术大赛",
@@ -1951,7 +3126,7 @@
         "resultDate": null
       },
       "description": "\"大唐杯\"全国大学生新一代信息通信技术大赛由工信部和教育部联合主办、大唐电信集团承办，始创于2014年，2026年举办第十二届。大赛以\"5G赋能千行百业、AI驱动万物智联\"为主题，设置5G技术及应用赛道（无线接入网/核心网/网络切片/边缘计算/Massive MIMO等）、物联网赛道和人工智能赛道。含知识赛（理论笔试）和实践赛（软件仿真+硬件实操）两个阶段。每队2-3人，须来自同一学校。使用大唐电信自研的5G仿真平台和实训设备进行实操考核。采用省赛（4-5月）→国赛（7月）两级赛制。每年吸引全国500余所高校、超10万名学生参赛。大唐杯紧密对接国家5G发展战略和信息通信行业人才需求，大赛由运营商（中国移动/中国电信/中国联通）和设备商（华为/中兴/大唐）深度参与评审。获奖证书在通信行业就业具有极高认可度，是进入三大运营商和设备商的核心加分项。",
-      "officialUrl": "http://www.datangcup.com",
+      "officialUrl": "https://www.ksup.cn/",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 41,
@@ -1960,7 +3135,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "华为ict大赛",
@@ -1981,7 +3159,7 @@
         "resultDate": null
       },
       "description": "华为ICT大赛是华为公司主办的全球性ICT（Information and Communications Technology）人才竞技赛事，始创于2015年，2026年举办第十届。大赛设网络赛道（路由交换/网络安全/WLAN/数据中心）、云赛道（云计算/云服务/存储/AI/大数据/数据库）和计算赛道（openEuler/openGauss/Ascend等国产基础软件栈）三大方向。每队1-3人，须来自同一学校。各赛道分为知识理论赛（笔试）和实践操作赛（华为模拟器/云平台上机）。每年吸引全球80余个国家和地区、2000余所高校、超15万名学生参赛。中国区采用省赛→国赛两级制，国赛优胜队代表中国参加全球总决赛。获奖者获得华为认证考试（HCIA/HCIP/HCIE）免费或优惠考券，并获华为及生态企业（5000+合作伙伴）校招优先录用资格。大赛被誉为\"ICT人才生态的黄埔军校\"，获奖证书在全球ICT行业具有极高的国际认可度。是白名单赛事中少见的由单一企业主办的全球性赛事。",
-      "officialUrl": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest",
+      "officialUrl": "https://jwc.hdu.edu.cn/2026/1020/c13482a301689/page.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 42,
@@ -1990,7 +3168,11 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "originalUrl": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "全国大学生嵌入式芯片与系统设计竞赛",
@@ -2020,7 +3202,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生生命科学竞赛-culsc",
@@ -2050,7 +3235,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生物理实验竞赛",
@@ -2071,7 +3259,7 @@
         "resultDate": null
       },
       "description": "全国大学生物理实验竞赛由教育部高等学校物理学类专业教学指导委员会等主办，始创于2010年，2026年举办第十届。竞赛以\"格物致知、知行合一\"为理念，设置命题类（给定实验题目完成操作和数据处理）、自选课题类（自主设计实验方案并实施）、讲课类（模拟物理实验教学，考核教学能力和实验素养）和虚拟仿真类（利用虚拟仿真平台完成物理实验）四个赛道。每队1-3人（各赛道不同），须来自同一学校。采用初赛（方案评审+实验视频）→决赛（现场实验操作+答辩）两级赛制。每年吸引全国500余所高校、超万名学生参赛。命题类赛道在决赛现场公布具体实验题目和操作要求，选手在限定时间内完成，考验临场实验能力。虚拟仿真类使用国家虚拟仿真实验教学平台，是物理实验教学数字化转型的前沿探索。是中国物理实验教学领域最高水平的国家级竞赛，获奖证书在物理学、光电信息和材料科学等专业的保研中具有重要加分。",
-      "officialUrl": "https://www.phy-experiment.com",
+      "officialUrl": "https://wlsycx.moocollege.com/",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 45,
@@ -2080,7 +3268,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国高校bim毕业设计创新大赛",
@@ -2110,7 +3301,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国高校商业精英挑战赛",
@@ -2140,7 +3334,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "学创杯-全国大学生创业综合模拟大赛",
@@ -2170,7 +3367,10 @@
       "difficulty": "Intermediate",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国高校智能机器人创意大赛",
@@ -2200,7 +3400,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国好创意暨全国数字艺术设计大赛",
@@ -2230,7 +3433,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国机器人及人工智能大赛",
@@ -2260,7 +3466,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生节能减排社会实践与科技竞赛",
@@ -2290,7 +3499,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "21世纪杯-全国英语演讲比赛",
@@ -2320,7 +3532,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "ican大学生创新创业大赛",
@@ -2350,7 +3565,10 @@
       "difficulty": "Intermediate",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中华经典诵写讲大赛",
@@ -2380,7 +3598,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "外教社杯-全国高校学生跨文化能力大赛",
@@ -2410,7 +3631,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "百度之星程序设计大赛",
@@ -2440,7 +3664,10 @@
       "difficulty": "Advanced",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生工业设计大赛",
@@ -2470,7 +3697,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生水利创新设计大赛",
@@ -2491,7 +3721,7 @@
         "resultDate": null
       },
       "description": "全国大学生水利创新设计大赛由教育部高等学校水利类专业教学指导委员会主办，始创于2009年，每两年举办一届，2026年举办第九届。大赛以\"创新水利、绿色发展\"为主题，围绕水资源高效利用、水灾害防治、水环境治理与修复、水利工程智慧化等方向，要求设计并制作实物模型或数字模型，完成设计报告和现场答辩。每队不超过5人，须来自同一学校。模型须体现创新性、科学性和可操作性。采用校赛→全国总决赛两级赛制。总决赛通常由一所水利类高校承办，设作品展览和答辩评审。每年吸引全国100余所水利类高校参赛。推荐使用MIKE、MODFLOW、ANSYS Fluent、HEC-RAS等专业软件进行水文计算和水力分析。大赛紧扣国家水网建设和智慧水利发展战略，获奖作品的技术方案常被水利设计院和工程公司参考借鉴。是中国水利工程教育领域最具专业性和权威性的国家级竞赛。获奖证书在水利部直属单位、各流域管理机构和水利设计院中有广泛认可度。",
-      "officialUrl": "https://www.cwhea.org.cn",
+      "officialUrl": "https://sczx.zua.edu.cn/info/1193/3397.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 60,
@@ -2500,7 +3730,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "全国大学生化工实验大赛",
@@ -2521,7 +3754,7 @@
         "resultDate": null
       },
       "description": "全国大学生化工实验大赛由教育部高等学校化工类专业教学指导委员会主办，始创于2017年，2026年举办第九届。大赛以\"以赛促学、以赛促教\"为核心，考核化工专业本科生的实验操作能力和理论分析素养。竞赛内容为化工原理实验（精馏/吸收/萃取/干燥/过滤/传热等单元操作），包含实验操作（现场完成指定实验，记录数据）和理论测试（笔试，考察化工原理基础知识）两部分。个人赛形式，每位选手独立完成全部考核内容。采用赛区选拔赛→全国总决赛两级赛制。全国分多个赛区，各赛区前列选手晋级国赛。每年吸引全国300余所化工类高校、超万名学生参赛。大赛强调\"安全第一\"——实验操作须严格遵守化工安全规范，穿戴防护用品。实验数据的准确性和理论计算的严谨性是评分核心。与中国大学生化工设计竞赛（侧重工程设计）形成互补，共同构成本科化工教育的\"设计+实验\"双轮竞赛体系。获奖证书在化工、制药、材料等行业具有广泛认可。",
-      "officialUrl": "https://www.chem-experiment.cn",
+      "officialUrl": "https://jwc.swfu.edu.cn/info/1461/9591.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 61,
@@ -2530,7 +3763,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "tls"
     },
     {
       "id": "全国大学生化学实验创新设计大赛",
@@ -2551,7 +3787,7 @@
         "resultDate": null
       },
       "description": "全国大学生化学实验创新设计大赛由教育部高等学校化学类专业教学指导委员会主办，始创于2018年，2026年举办第七届。大赛以\"创新实验设计、启迪化学思维\"为主题，要求参赛队设计并实施一个创新性化学实验方案（可以是新实验的开发或经典实验的改进）。每队2-3人，须来自同一学校。提交材料包括实验方案设计报告（含实验原理、步骤、预期结果和创新点论证）、实验操作视频（完整记录实验过程）和实验教学价值分析。采用初赛（线上评审）→决赛（现场答辩+实验展示）两级赛制。每年吸引全国300余所化学类高校、超2000支队伍参赛。大赛的独特之处在于鼓励\"教学实验创新\"——参赛作品应具有本科化学实验教学推广价值，而非追求高精尖科研创新。优秀作品被纳入高校化学实验教材和教学资源库。实验设计须确保安全性和可重复性。是中国化学教育领域唯一以\"实验教学创新\"为焦点的国家级竞赛。获奖证书对保研（特别是化学教育方向）和中学化学教师职业有加分。",
-      "officialUrl": "https://www.chem-innovation.cn",
+      "officialUrl": "https://cid.nju.edu.cn/",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 62,
@@ -2560,7 +3796,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生计算机系统能力大赛",
@@ -2590,7 +3829,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生花园设计建造竞赛",
@@ -2611,7 +3853,7 @@
         "resultDate": null
       },
       "description": "全国大学生花园设计建造竞赛由中国风景园林学会和中国园林博物馆联合主办，始创于2018年，2026年举办第七届。大赛以\"诗意栖居、花园筑梦\"为主题，是国内唯一要求参赛队在真实场地中亲手建造实体花园的竞赛。赛制：入围队伍获得一块指定场地（通常在中国园林博物馆或合作公园）和预算，在72小时内从零开始完成一个完整花园的现场建造——含地形整理、植物种植、硬质景观施工、水景营造、灯光布置等全流程。每队3-6人，须来自同一学校。采用方案评选（提交设计图纸和模型）→现场建造（实地施工）两级赛制。每年吸引全国100余所风景园林和建筑类高校参赛，但受限于场地和预算，仅10-15支队伍入围现场建造环节。评审标准涵盖设计创意、施工质量、植物配置、可持续性和公众互动。建成花园面向公众开放展览1-3个月后拆除或保留。是风景园林领域最具\"身体性\"和\"实践性\"的国家级竞赛，获奖经历在设计院和园林公司具有独特加分。",
-      "officialUrl": "https://www.chsla.com.cn",
+      "officialUrl": "https://www.forestry.gov.cn/c/www/kjkjxw/692542.jhtml",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 64,
@@ -2620,7 +3862,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "全国大学生物联网设计竞赛",
@@ -2641,7 +3886,7 @@
         "resultDate": null
       },
       "description": "全国大学生物联网设计竞赛由教育部高等学校计算机类专业教学指导委员会主办，始创于2014年，2026年举办第十二届。大赛以\"万物智联、创新赋能\"为主题，要求基于主流物联网云平台（华为云IoT/阿里云IoT/腾讯云IoT/中移OneNET等）和硬件平台（STM32/ESP32/Raspberry Pi/Arduino等），设计并实现完整的物联网应用系统。作品须包含感知层（传感器数据采集）、网络层（数据上云，支持WiFi/BLE/NB-IoT/LoRa等通信协议）和应用层（云端数据处理和APP/Web端展示）三层完整架构。每队2-4人，须来自同一学校。采用线上初赛（作品视频+技术文档）→分赛区决赛（现场演示）→全国总决赛三级赛制。每年吸引全国500余所高校、超4000支队伍参赛。大赛紧跟物联网技术发展，2024年起增设边缘计算和AIoT（AI+IoT）专项。获奖证书在物联网、智能硬件和嵌入式行业具有较高认可度。推荐掌握MQTT/CoAP协议、RTOS实时操作系统和至少一款物联网云平台的SDK开发。",
-      "officialUrl": "http://iot.sjtu.edu.cn/",
+      "officialUrl": "https://seie.hit.edu.cn/2026/0511/c9232a391624/page.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 65,
@@ -2650,7 +3895,11 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "originalUrl": "https://iot.sjtu.edu.cn/",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "全国大学生信息安全与对抗技术竞赛",
@@ -2680,7 +3929,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生测绘学科创新创业智能大赛",
@@ -2710,7 +3962,10 @@
       "difficulty": "Intermediate",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生统计建模大赛",
@@ -2731,7 +3986,7 @@
         "resultDate": null
       },
       "description": "全国大学生统计建模大赛由中国统计教育学会主办，始创于2009年，自2021年起改为每年举办一届，2023年入选教育部《全国普通高校大学生竞赛分析报告》竞赛目录，2026年举办第十二届。本届主题为\"服务国家战略 创新统计赋能\"。大赛以论文赛形式开展，三人组队，分本科生组和研究生组竞技。参赛队须围绕主题自拟题目，收集真实数据，运用统计学方法进行分析建模，撰写研究论文。论文评审含初评（材料评审）和终评（答辩）两个阶段。2025年第十一届参赛队伍达30941支，覆盖28个省（区、市）的众多高校，参赛师生逾10万人，是全国规模最大的统计学科竞赛。大赛特别强调真实数据的使用和统计方法的科学性，鼓励跨学科选题（经济、社会、医学、环境等）。获奖论文有机会推荐至《统计研究》等核心期刊发表。推荐使用R、Python、SPSS、Stata等统计工具。",
-      "officialUrl": "https://tjjmds.ai-learning.net",
+      "officialUrl": "https://stat.bnu.edu.cn/tzgg4/eb0fed179fe7481c97a7d8ff80c9d261.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 68,
@@ -2740,7 +3995,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "tls"
     },
     {
       "id": "全国大学生能源经济学术创意大赛",
@@ -2770,7 +4028,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生基础医学创新研究暨实验设计论坛",
@@ -2790,9 +4051,9 @@
         "competitionDate": null,
         "resultDate": null
       },
-      "description": "教育部《2023 全国普通高校大学生竞赛分析报告》认可赛事（白名单第 70 项）。",
-      "officialUrl": "",
-      "source": "教育部白名单(84项)",
+      "description": "全国大学生基础医学创新研究暨实验设计论坛（大赛）由高等学校国家级实验教学示范中心联席会基础医学组主办，始创于2010年，2026年举办第十三届。大赛以\"创新基础医学、服务人类健康\"为宗旨，要求参赛队完成一个完整的基础医学研究项目——从科学问题的提出、实验方案的设计、实验数据的获取与分析、到研究结论的得出。涵盖生理学、病理生理学、药理学、免疫学、病理学、生物化学与分子生物学、细胞生物学、神经生物学、遗传学等基础医学全学科。每队2-5人，须来自同一学校。提交材料包括研究摘要（中英双语）、壁报和答辩PPT。采用分区论坛→全国总决赛两级赛制。决赛形式为壁报展示+口头报告+专家提问，模拟国际学术会议模式。每年吸引全国200余所医学院校、超5000支队伍参赛。大赛特别强调\"科研诚信\"——实验数据必须真实可溯，严禁篡改或编造。获奖经历是基础医学和临床医学专业保研（特别是攻读学术型硕士/博士）的核心加分项，获奖论文常发表于《基础医学与临床》等中文核心期刊。",
+      "officialUrl": "https://jwc.njucm.edu.cn/2026/0307/c4498a166142/page.htm",
+      "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 70,
       "confidence": "high",
@@ -2800,7 +4061,13 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "alternateIds": [
+        "全国大学生基础医学创新研究暨实验设计论坛-大赛"
+      ],
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "全国大学生数字媒体科技作品及创意竞赛",
@@ -2830,11 +4097,14 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国本科院校税收风险管控赛例大赛",
-      "name": "全国本科院校税收风险管控赛例大赛",
+      "name": "全国本科院校税收风险管控案例大赛",
       "category": "其他",
       "subcategory": [],
       "organizer": "中国商业会计学会",
@@ -2850,9 +4120,9 @@
         "competitionDate": null,
         "resultDate": null
       },
-      "description": "教育部《2023 全国普通高校大学生竞赛分析报告》认可赛事（白名单第 72 项）。",
-      "officialUrl": "",
-      "source": "教育部白名单(84项)",
+      "description": "全国本科院校税收风险管控案例大赛由教育部高等学校财政学类专业教学指导委员会主办，始创于2018年，2026年举办第七届。大赛以\"以数治税、风险智控\"为主题，是国内唯一聚焦税收风险管控方向的国家级学科竞赛。参赛队需运用税务、会计、审计、大数据分析等多学科知识，对真实企业税收风险案例进行深入分析——识别涉税风险点、评估风险等级、提出管控方案和合规建议。每队3-4人，须来自同一学校，建议跨专业组队（财税+会计+法律+大数据）。采用初赛（案例分析报告评审）→决赛（现场答辩+专家质询）两级赛制。案例由税务机关和税务师事务所提供真实脱敏数据。每年吸引全国200余所高校、超5000支队伍参赛。大赛与\"金税四期\"工程和智慧税务建设等国家税务数字化战略高度契合。获奖证书在税务机关（国家税务总局及各级税务局）、会计/税务师事务所（普华永道/德勤/安永/毕马威等四大及本土所）和企业税务部门有广泛认可度。",
+      "officialUrl": "https://ssfkds.moocollege.com/",
+      "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 72,
       "confidence": "high",
@@ -2860,11 +4130,17 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "alternateIds": [
+        "全国本科院校税收风险管控案例大赛"
+      ],
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国企业模拟竞赛大赛",
-      "name": "全国企业模拟竞赛大赛",
+      "name": "全国企业竞争模拟大赛",
       "category": "其他",
       "subcategory": [],
       "organizer": "中国商业联合会",
@@ -2880,9 +4156,9 @@
         "competitionDate": null,
         "resultDate": null
       },
-      "description": "教育部《2023 全国普通高校大学生竞赛分析报告》认可赛事（白名单第 73 项）。",
-      "officialUrl": "",
-      "source": "教育部白名单(84项)",
+      "description": "全国企业竞争模拟大赛由高等学校国家级实验教学示范中心联席会主办，始创于2001年，2026年举办第二十五届。大赛以\"模拟经营、决策致胜\"为理念，通过企业竞争模拟系统（BizSim/bizwar等），团队在虚拟市场环境中运营一家制造型企业，进行多期经营管理决策。每期决策涵盖生产排程、产品研发、市场营销、人力资源、财务管理、物流配送、战略投资等维度，系统根据市场供需关系和竞争对手决策自动模拟市场结果并生成经营绩效排名。每队2-3人，须来自同一学校。采用省赛（线上）→国赛（线下集中）两级赛制。大赛至今已成功举办24届，是中国历史最悠久的商科模拟竞赛之一。每年吸引全国500余所高校、超万支队伍参赛。大赛的优势在于\"极低门槛+极高策略深度\"——不需要任何编程或数学基础，但要想在激烈竞争中胜出，需要深入理解企业经营逻辑、市场博弈和战略规划。获奖证书在经管类企业（特别是咨询、快消、制造业管培生）求职中有加分。是商学院\"以赛代课\"教学模式的经典实践。",
+      "officialUrl": "https://ibizsim.moocollege.com/",
+      "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 73,
       "confidence": "high",
@@ -2890,7 +4166,13 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "alternateIds": [
+        "全国企业竞争模拟大赛"
+      ],
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国高等院校数智化企业经营沙盘大赛",
@@ -2911,7 +4193,7 @@
         "resultDate": null
       },
       "description": "全国高等院校数智化企业经营沙盘大赛由中国商业联合会主办，始创于2005年，2026年举办第二十届。大赛以\"数智驱动、经营未来\"为主题，使用ERP沙盘模拟系统（如用友U8/金蝶/新道等提供的数字化沙盘平台），团队在仿真商业环境中运营一家数智化企业。涵盖战略规划、产品研发、市场营销、生产制造、供应链管理、人力资源、财务管控等企业全价值链经营决策。每期经营结果由系统自动评估，最终按企业综合价值排名。每队4-5人，分别担任CEO、CFO、CMO、COO、CPO等角色（角色轮换制）。采用省赛→国赛两级赛制。每年吸引全国600余所高校、超10万名学生参赛。与\"学创杯\"侧重创业模拟不同，沙盘大赛更侧重成熟企业的\"持续性经营\"——如何在既定市场格局下通过精细化管理和战略创新实现企业价值最大化。大赛由用友/金蝶等企业管理软件巨头提供技术支持，获奖选手有机会获得这些企业的实习和校招offer。是经管类专业覆盖面最广的模拟经营类国家级竞赛。",
-      "officialUrl": "https://www.sandtable.cn",
+      "officialUrl": "https://cxcyzx.neuq.edu.cn/info/1062/6273.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 74,
@@ -2920,7 +4202,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "全国数字建筑创新应用大赛",
@@ -2950,7 +4235,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全球校园人工智能算法精英大赛",
@@ -2980,7 +4268,10 @@
       "difficulty": "Advanced",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "国际大学生智能农业装备创新大赛",
@@ -3010,7 +4301,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "科云杯-全国大学生财会职业能力大赛",
@@ -3031,7 +4325,7 @@
         "resultDate": null
       },
       "description": "\"科云杯\"全国大学生财会职业能力大赛由中国商业会计学会主办，始创于2015年，2026年举办第十届。大赛以\"以赛促学、以赛促就\"为宗旨，模拟企业财会岗位的真实工作场景——含出纳、成本会计、总账会计、税务会计、财务主管等岗位角色。竞赛内容涵盖会计凭证填制与审核、账务处理与过账、成本核算与管理、纳税申报与筹划、财务报表编制与分析、预算编制与执行监控等财会全流程。使用科云财会职业能力养成平台进行在线操作。每队4人，分别扮演4个财会岗位角色。采用省赛（线上）→国赛（线下集中）两级赛制。每年吸引全国500余所高校、超万支队伍参赛。大赛紧跟中国财会行业数字化转型趋势，2023年起增设\"财务大数据分析\"和\"RPA财务机器人应用\"模块。获奖证书在会计师事务所（四大/本土八大）和企业财务部门的招聘中有重要加分。是中国财会类专业覆盖面最广、与职业资格考试衔接最紧密的实务型国家级竞赛。",
-      "officialUrl": "https://www.keyunbei.com",
+      "officialUrl": "http://match.xmkeyun.com.cn/",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 78,
@@ -3040,7 +4334,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国职业院校技能大赛",
@@ -3060,9 +4357,9 @@
         "competitionDate": null,
         "resultDate": null
       },
-      "description": "教育部《2023 全国普通高校大学生竞赛分析报告》认可赛事（白名单第 79 项）。",
-      "officialUrl": "",
-      "source": "教育部白名单(84项)",
+      "description": "世界职业院校技能大赛由教育部等主办，始创于2008年（原名全国职业院校技能大赛，2023年升级为世界职业院校技能大赛），2026年举办第十八届。大赛以\"技能点亮人生、大赛改变命运\"为宗旨，是全球规模最大的职业教育技能竞赛。涵盖装备制造、电子信息、交通运输、医药卫生、财经商贸、文化艺术、土木建筑、农林牧渔等20余个专业大类、100余个赛项。中职组和高职组分别设赛。每个赛项由技能操作（占70-80%）和理论测试（占20-30%）组成。采用校赛→省赛→国赛三级赛制。每年吸引全国1000余所职业院校、超百万名职校学生参赛。2023年起邀请\"一带一路\"国家职业院校参赛，升级为世界性赛事。大赛由各行业龙头企业（华为/中国中车/中石油等）深度参与命题和裁判。获奖选手获国家职业资格等级证书和人社部\"全国技术能手\"称号，在就业市场（特别是制造业高技能岗位）有极高竞争力。是中国职业教育改革发展的标志性品牌赛事。",
+      "officialUrl": "https://www.vcsc.org.cn/",
+      "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 79,
       "confidence": "high",
@@ -3070,11 +4367,17 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "alternateIds": [
+        "世界职业院校技能大赛"
+      ],
+      "linkKind": "source",
+      "linkStatus": "timeout",
+      "primaryStatus": "timeout"
     },
     {
       "id": "全国大学生机器人大秦-robotac",
-      "name": "全国大学生机器人大秦-RoboTac",
+      "name": "全国大学生机器人大赛-RoboTac",
       "category": "计算机类",
       "subcategory": [],
       "organizer": "教育部",
@@ -3090,9 +4393,9 @@
         "competitionDate": null,
         "resultDate": null
       },
-      "description": "教育部《2023 全国普通高校大学生竞赛分析报告》认可赛事（白名单第 80 项）。",
-      "officialUrl": "",
-      "source": "教育部白名单(84项)",
+      "description": "全国大学生机器人大赛-RoboTac由共青团中央主办，始创于2015年，2026年举办第十一届。RoboTac是继RoboMaster和RoboCon之后全国大学生机器人大赛的第三个赛项，以\"机器人战术对抗\"为核心特色。比赛在一个模拟战场上进行，红蓝双方各派出多台机器人（含步兵机器人和自动防御机器人等），通过射击弹丸攻击对方机器人、防御塔和基地。与RoboMaster的5v5英雄射击不同，RoboTac更加强调战术策略（资源分配、攻防节奏、机器人协同）和自动化程度（基地为全自动防御，无需人工遥控）。每队5-10人，须来自同一学校。使用组委会规定的标准底盘和射击系统，队伍自行设计上层结构和战术算法。采用区域赛→国赛两级赛制。RoboTac机器人成本较RoboMaster更低（标准件比例更高），降低了参赛经济门槛。每年吸引全国200余所高校参赛。是机器人大赛系列中最具\"战术竞技\"和\"即时策略\"特色的赛项，获奖证书在自动化和AI行业具有较好认可度。",
+      "officialUrl": "https://www.robotac.cn/",
+      "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 80,
       "confidence": "high",
@@ -3100,7 +4403,13 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "alternateIds": [
+        "全国大学生机器人大赛-robotac"
+      ],
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "世界技能大赛",
@@ -3130,7 +4439,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "世界技能大赛中国选拔赛",
@@ -3151,7 +4463,7 @@
         "resultDate": null
       },
       "description": "教育部《2023 全国普通高校大学生竞赛分析报告》认可赛事（白名单第 82 项）。",
-      "officialUrl": "",
+      "officialUrl": "https://www.zzhkgq.gov.cn/2025/06-11/3527886.html",
       "source": "教育部白名单(84项)",
       "sourceVerified": true,
       "whitelistRank": 82,
@@ -3160,7 +4472,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "reference",
+      "linkStatus": "http-403",
+      "primaryStatus": "missing"
     },
     {
       "id": "一带一路暨金砖国家技能发展与技术创新大赛",
@@ -3190,7 +4505,10 @@
       "difficulty": "Beginner",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "码蹄杯全国职业院校程序设计大赛",
@@ -3220,7 +4538,10 @@
       "difficulty": "Advanced",
       "prize": "",
       "region": "national",
-      "status": "待更新"
+      "status": "待更新",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2027年全国大学生英语竞赛",
@@ -3251,7 +4572,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第十一届全国大学生集成电路创新创业大赛-集创赛",
@@ -3282,7 +4606,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "最后18天-2026年第十二届中西部外语翻译大赛",
@@ -3313,7 +4640,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年第六届-英语世界-杯全国大学生英语阅读大赛",
@@ -3344,7 +4674,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第五届-数学周报-全国大学生数学建模大赛",
@@ -3375,7 +4708,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "热度爆棚-第三届-声声不息-大学生配音大赛",
@@ -3404,7 +4740,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年第六届-英语世界-杯全国大学生英语写作大赛",
@@ -3435,7 +4774,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第五届-bett杯-大学生英语阅读大赛",
@@ -3466,7 +4808,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2027年美赛-mcm-icm-辅助报名",
@@ -3495,7 +4840,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026全国大学生机器人与算法大赛-知识竞答赛道",
@@ -3526,7 +4874,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第三届-创新实践杯-大学生英语口语大赛",
@@ -3557,7 +4908,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "最后一场-2026年-中外杯-大学生英语词汇大赛",
@@ -3588,7 +4942,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2027年第五届-华数杯-大学生数学建模英文赛",
@@ -3619,7 +4976,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2027年美国大学生数学建模竞赛福州大学考点预报名-校内登记",
@@ -3650,7 +5010,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年第四届大学生地理科普暨科技大赛",
@@ -3679,7 +5042,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026全国大学生机器人与算法大赛-科技英语-科普知识赛道",
@@ -3710,7 +5076,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生诗经吟唱大赛",
@@ -3739,7 +5108,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026-2027年高校大学生-工创杯-数据分析大赛",
@@ -3768,7 +5140,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国外文局翻译院外语职业体验实习营",
@@ -3799,7 +5174,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026第二届-冰雪杯-全国大学生外语写作大赛",
@@ -3828,7 +5206,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "年度-首年开赛热度竞赛-第四届大学生外交英语演讲大赛",
@@ -3859,7 +5240,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "收官最后一场-第二届-智联杯-大学生生命科学暨科普大赛",
@@ -3888,7 +5272,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026华智-高校大学生数据分析大赛",
@@ -3917,7 +5304,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年-智联杯-大学生健康科学知识大赛",
@@ -3946,7 +5336,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "最后一场-第三届-丝路杯-大学生英语词汇大赛",
@@ -3977,7 +5370,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第四届-中促杯-大学生英语词汇大赛",
@@ -4008,7 +5404,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年大学生统计科学与算法编程挑战赛-数据统计赛项",
@@ -4037,7 +5436,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第三届-中西挑战杯-大学生数学建模大赛",
@@ -4068,7 +5470,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026-循环经济-智汇人才-循环经济知识大赛",
@@ -4097,7 +5502,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第三届-国兴奖-大学生英语阅读大赛",
@@ -4128,7 +5536,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "薪传华夏-文武青春-全国大学生体育文化知识竞赛",
@@ -4157,7 +5568,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "即将截止-高校大学生智能创新与计算机技能应用挑战赛-新媒体技能赛道",
@@ -4186,7 +5600,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年第三届大学生高新技术竞赛-无人机应用能力大赛",
@@ -4215,7 +5632,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年第二届大学生心理应急知识竞赛-国赛",
@@ -4244,7 +5664,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第二届-国研中西杯-大学生宪法知识大赛",
@@ -4273,7 +5696,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "高校大学生智能创新与计算机技能应用挑战赛-ai芯智能赛道",
@@ -4302,7 +5728,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生才艺大赛",
@@ -4331,7 +5760,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "论文发表-证书-科研经历-在线科研项目-ai方向",
@@ -4360,7 +5792,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第五届-bett杯-大学生英语写作大赛",
@@ -4391,7 +5826,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "global-echo-ai大学生国际传播英语能力大赛",
@@ -4422,7 +5860,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年-global-echo-大学生法律知识大赛",
@@ -4451,7 +5892,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "27跨年专题赛-eda设计与开发竞答大赛",
@@ -4480,7 +5924,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第五届-中外传播杯-大学生英语写作大赛",
@@ -4511,7 +5958,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "最后17天-第二届-国研中西杯-大学生语文能力大赛",
@@ -4540,7 +5990,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "最后一场-2026年第五届高校营销策划创意挑战赛-营销素养赛道",
@@ -4569,7 +6022,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年第三届大学生高新技术竞赛-无人车域控挑战赛",
@@ -4598,7 +6054,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第四届-中促杯-大学生数据分析大赛",
@@ -4627,7 +6086,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "热点赛项推荐-第三届-东方创新杯-大学生华夏文化知识大赛",
@@ -4656,7 +6118,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "1月10日考试-第三届-丝路杯-大学生英语阅读大赛",
@@ -4687,7 +6152,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生诗词朗诵大赛",
@@ -4716,7 +6184,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "榜单赛事-第十四届-学创杯-全国大学生创业综合模拟演训活动",
@@ -4745,7 +6216,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "中国机械工程学会2027年中国大学生机械工程创新创意大赛",
@@ -4776,7 +6250,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "榜单赛事-2027年第十三届-东方设计奖-全国高校创新设计大赛",
@@ -4805,7 +6282,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "12月31日截止-2026年第五届大学生英语翻译能力竞赛-秋季赛-报名通知",
@@ -4836,7 +6316,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "高校专场丨竞谱大学生竞赛高质量发展研讨会",
@@ -4865,7 +6348,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2027东方创意之星教师教学创新大赛",
@@ -4894,7 +6380,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "长城诗会-全球诗歌征集",
@@ -4923,7 +6412,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "翻译大赛-2026年第八届全国高校创新英语挑战赛-nciecc-英语翻译赛报名通知",
@@ -4954,7 +6446,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026-青山杯-工业绿色低碳创新大赛",
@@ -4983,7 +6478,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "5000元现金奖金-室内版-男生女生向前冲-选手招募",
@@ -5012,7 +6510,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第七届全国青年摄影大展",
@@ -5041,7 +6542,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2027第七届智能无人系统应用挑战赛-第一轮通知",
@@ -5070,7 +6574,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "科普答题-6个章证书-2027年第六届-应急科普华夏行-大学生心理健康专题竞赛",
@@ -5099,7 +6606,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第四届全国先进计算技术创新大赛",
@@ -5128,7 +6638,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第一届水利普法大赛",
@@ -5157,7 +6670,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "跨越-中国桥梁主题影像艺术大展征稿",
@@ -5186,7 +6702,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "2026年-四季如歌-冬日有暖阳-短视频征集",
@@ -5215,7 +6734,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "免费答题-及格领证书-第四届中华优秀传统文化大会答题开启",
@@ -5244,7 +6766,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "初赛免费答题领证书-2026年第七届全国大学生职业发展大赛",
@@ -5273,7 +6798,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "免费答题-速来领证书-2026年大学生人文素养竞赛报名通知",
@@ -5302,7 +6830,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第二届中华优秀传统文化创造性转化-创新性发展青年创意征集推广活动",
@@ -5331,7 +6862,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "12月19日报名截止-2026年全国大学生英语阅读竞赛-nerccs-报名通知",
@@ -5362,7 +6896,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "公益科普答题-领6个章证书-2026年第六届-应急科普华夏行-学生急救技能科普竞赛",
@@ -5391,7 +6928,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "翻译大赛-2026年第五届-外文奖-大学生英语翻译大赛报名通知",
@@ -5422,7 +6962,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "免费答题参赛-第三届-华夏杯-全民国学经典大会",
@@ -5451,7 +6994,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "征集-妇女儿童维权优秀普法作品-等的就是你",
@@ -5480,7 +7026,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "免费答题-来领证书-诗韵华章-2026年大学生诗词大赛",
@@ -5509,7 +7058,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "快来报名-2026-温暖中国-公益短视频征集展播活动正式启动",
@@ -5538,7 +7090,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第一届全国海洋科普文学创作大赛",
@@ -5567,7 +7122,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "美赛通知-2027年美国大学生数学建模竞赛-mcm-icm-报名通知-附历年优秀论文汇总",
@@ -5598,7 +7156,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "教育部主办-第四届全国大学生职业规划大赛",
@@ -5627,7 +7188,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "榜单赛事-第十五届全国大学生光电设计竞赛",
@@ -5658,7 +7222,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第二届-青春筑梦-强国有我-讲好身边的教育故事-aigc创意短视频征集活动",
@@ -5687,7 +7254,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "初赛免费答题-决赛可组队-2026年全国大学生创新创业能力大赛报名通知",
@@ -5718,7 +7288,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "科普知识竞赛-6个章证书-2026年第六届-应急科普华夏行-大学生网络与信息安全专题竞赛",
@@ -5749,7 +7322,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "第十五届中国创新创业大赛人工智能创新应用专业赛",
@@ -5780,7 +7356,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "外研社-国才杯-全国大学生外语能力大赛",
@@ -5809,183 +7388,10 @@
       "prize": "",
       "region": "",
       "status": "敬请关注",
-      "confidence": "medium"
-    },
-    {
-      "id": "未来设计师-全国高校数字艺术设计大赛-ncda",
-      "name": "未来设计师·全国高校数字艺术设计大赛 (NCDA)",
-      "category": "设计类",
-      "subcategory": [],
-      "organizer": "",
-      "location": {
-        "province": "",
-        "city": "",
-        "display": ""
-      },
-      "timeline": {
-        "registrationStart": null,
-        "registrationDeadline": null,
-        "submissionDeadline": null,
-        "competitionDate": null,
-        "resultDate": null
-      },
-      "description": "未来设计师·全国高校数字艺术设计大赛（NCDA）始创于2012年，由工信部人才交流中心主办，2026年举办第十四届。大赛秉承\"设计为人民服务，培养未来设计师\"的宗旨，设置非命题赛道（自由创作，20余类别）、产教融合/创新创业赛道（地方政府/企业命题）、公益赛道（联合国可持续发展目标、乡村振兴）和挑战赛道（线下计时AI创作）。每年吸引大量高校学生参赛，涵盖视觉传达、数字插画、交互设计、人居环境、工业产品、时尚设计、游戏艺术、数字音乐、AIGC、陶瓷艺术与科技、未来戏剧等前沿方向。大赛设校赛→省赛→国赛三级评审体系，国赛一等奖获奖比例较低。NCDA强调艺术与科技融合，是中国数字艺术设计领域参赛规模较大、方向较全的国家级学科竞赛之一。",
-      "officialUrl": "https://www.ncda.org.cn",
-      "source": "竞观Compass",
-      "sourceVerified": false,
-      "lastUpdated": "2027-01-01",
-      "difficulty": "Intermediate",
-      "prize": "",
-      "region": "",
-      "status": "敬请关注",
-      "confidence": "medium"
-    },
-    {
-      "id": "全国大学生基础医学创新研究暨实验设计论坛-大赛",
-      "name": "全国大学生基础医学创新研究暨实验设计论坛（大赛）",
-      "category": "创新创业类",
-      "subcategory": [],
-      "organizer": "",
-      "location": {
-        "province": "",
-        "city": "",
-        "display": ""
-      },
-      "timeline": {
-        "registrationStart": null,
-        "registrationDeadline": null,
-        "submissionDeadline": null,
-        "competitionDate": null,
-        "resultDate": null
-      },
-      "description": "全国大学生基础医学创新研究暨实验设计论坛（大赛）由高等学校国家级实验教学示范中心联席会基础医学组主办，始创于2010年，2026年举办第十三届。大赛以\"创新基础医学、服务人类健康\"为宗旨，要求参赛队完成一个完整的基础医学研究项目——从科学问题的提出、实验方案的设计、实验数据的获取与分析、到研究结论的得出。涵盖生理学、病理生理学、药理学、免疫学、病理学、生物化学与分子生物学、细胞生物学、神经生物学、遗传学等基础医学全学科。每队2-5人，须来自同一学校。提交材料包括研究摘要（中英双语）、壁报和答辩PPT。采用分区论坛→全国总决赛两级赛制。决赛形式为壁报展示+口头报告+专家提问，模拟国际学术会议模式。每年吸引全国200余所医学院校、超5000支队伍参赛。大赛特别强调\"科研诚信\"——实验数据必须真实可溯，严禁篡改或编造。获奖经历是基础医学和临床医学专业保研（特别是攻读学术型硕士/博士）的核心加分项，获奖论文常发表于《基础医学与临床》等中文核心期刊。",
-      "officialUrl": "http://jcyxds.moocollege.com",
-      "source": "竞观Compass",
-      "sourceVerified": false,
-      "lastUpdated": "2027-01-01",
-      "difficulty": "Intermediate",
-      "prize": "",
-      "region": "",
-      "status": "敬请关注",
-      "confidence": "medium"
-    },
-    {
-      "id": "全国本科院校税收风险管控案例大赛",
-      "name": "全国本科院校税收风险管控案例大赛",
-      "category": "其他",
-      "subcategory": [],
-      "organizer": "",
-      "location": {
-        "province": "",
-        "city": "",
-        "display": ""
-      },
-      "timeline": {
-        "registrationStart": null,
-        "registrationDeadline": null,
-        "submissionDeadline": null,
-        "competitionDate": null,
-        "resultDate": null
-      },
-      "description": "全国本科院校税收风险管控案例大赛由教育部高等学校财政学类专业教学指导委员会主办，始创于2018年，2026年举办第七届。大赛以\"以数治税、风险智控\"为主题，是国内唯一聚焦税收风险管控方向的国家级学科竞赛。参赛队需运用税务、会计、审计、大数据分析等多学科知识，对真实企业税收风险案例进行深入分析——识别涉税风险点、评估风险等级、提出管控方案和合规建议。每队3-4人，须来自同一学校，建议跨专业组队（财税+会计+法律+大数据）。采用初赛（案例分析报告评审）→决赛（现场答辩+专家质询）两级赛制。案例由税务机关和税务师事务所提供真实脱敏数据。每年吸引全国200余所高校、超5000支队伍参赛。大赛与\"金税四期\"工程和智慧税务建设等国家税务数字化战略高度契合。获奖证书在税务机关（国家税务总局及各级税务局）、会计/税务师事务所（普华永道/德勤/安永/毕马威等四大及本土所）和企业税务部门有广泛认可度。",
-      "officialUrl": "http://ssfkds.moocollege.com",
-      "source": "竞观Compass",
-      "sourceVerified": false,
-      "lastUpdated": "2027-01-01",
-      "difficulty": "Intermediate",
-      "prize": "",
-      "region": "",
-      "status": "敬请关注",
-      "confidence": "medium"
-    },
-    {
-      "id": "全国企业竞争模拟大赛",
-      "name": "全国企业竞争模拟大赛",
-      "category": "其他",
-      "subcategory": [],
-      "organizer": "",
-      "location": {
-        "province": "",
-        "city": "",
-        "display": ""
-      },
-      "timeline": {
-        "registrationStart": null,
-        "registrationDeadline": null,
-        "submissionDeadline": null,
-        "competitionDate": null,
-        "resultDate": null
-      },
-      "description": "全国企业竞争模拟大赛由高等学校国家级实验教学示范中心联席会主办，始创于2001年，2026年举办第二十五届。大赛以\"模拟经营、决策致胜\"为理念，通过企业竞争模拟系统（BizSim/bizwar等），团队在虚拟市场环境中运营一家制造型企业，进行多期经营管理决策。每期决策涵盖生产排程、产品研发、市场营销、人力资源、财务管理、物流配送、战略投资等维度，系统根据市场供需关系和竞争对手决策自动模拟市场结果并生成经营绩效排名。每队2-3人，须来自同一学校。采用省赛（线上）→国赛（线下集中）两级赛制。大赛至今已成功举办24届，是中国历史最悠久的商科模拟竞赛之一。每年吸引全国500余所高校、超万支队伍参赛。大赛的优势在于\"极低门槛+极高策略深度\"——不需要任何编程或数学基础，但要想在激烈竞争中胜出，需要深入理解企业经营逻辑、市场博弈和战略规划。获奖证书在经管类企业（特别是咨询、快消、制造业管培生）求职中有加分。是商学院\"以赛代课\"教学模式的经典实践。",
-      "officialUrl": "https://www.bizsim.cn",
-      "source": "竞观Compass",
-      "sourceVerified": false,
-      "lastUpdated": "2027-01-01",
-      "difficulty": "Intermediate",
-      "prize": "",
-      "region": "",
-      "status": "敬请关注",
-      "confidence": "medium"
-    },
-    {
-      "id": "世界职业院校技能大赛",
-      "name": "世界职业院校技能大赛",
-      "category": "技能类",
-      "subcategory": [],
-      "organizer": "",
-      "location": {
-        "province": "",
-        "city": "",
-        "display": ""
-      },
-      "timeline": {
-        "registrationStart": null,
-        "registrationDeadline": null,
-        "submissionDeadline": null,
-        "competitionDate": null,
-        "resultDate": null
-      },
-      "description": "世界职业院校技能大赛由教育部等主办，始创于2008年（原名全国职业院校技能大赛，2023年升级为世界职业院校技能大赛），2026年举办第十八届。大赛以\"技能点亮人生、大赛改变命运\"为宗旨，是全球规模最大的职业教育技能竞赛。涵盖装备制造、电子信息、交通运输、医药卫生、财经商贸、文化艺术、土木建筑、农林牧渔等20余个专业大类、100余个赛项。中职组和高职组分别设赛。每个赛项由技能操作（占70-80%）和理论测试（占20-30%）组成。采用校赛→省赛→国赛三级赛制。每年吸引全国1000余所职业院校、超百万名职校学生参赛。2023年起邀请\"一带一路\"国家职业院校参赛，升级为世界性赛事。大赛由各行业龙头企业（华为/中国中车/中石油等）深度参与命题和裁判。获奖选手获国家职业资格等级证书和人社部\"全国技术能手\"称号，在就业市场（特别是制造业高技能岗位）有极高竞争力。是中国职业教育改革发展的标志性品牌赛事。",
-      "officialUrl": "https://www.vcsc.org.cn/",
-      "source": "竞观Compass",
-      "sourceVerified": false,
-      "lastUpdated": "2027-01-01",
-      "difficulty": "Intermediate",
-      "prize": "",
-      "region": "",
-      "status": "敬请关注",
-      "confidence": "medium"
-    },
-    {
-      "id": "全国大学生机器人大赛-robotac",
-      "name": "全国大学生机器人大赛-RoboTac",
-      "category": "计算机类",
-      "subcategory": [
-        "机器人"
-      ],
-      "organizer": "",
-      "location": {
-        "province": "",
-        "city": "",
-        "display": ""
-      },
-      "timeline": {
-        "registrationStart": null,
-        "registrationDeadline": null,
-        "submissionDeadline": null,
-        "competitionDate": null,
-        "resultDate": null
-      },
-      "description": "全国大学生机器人大赛-RoboTac由共青团中央主办，始创于2015年，2026年举办第十一届。RoboTac是继RoboMaster和RoboCon之后全国大学生机器人大赛的第三个赛项，以\"机器人战术对抗\"为核心特色。比赛在一个模拟战场上进行，红蓝双方各派出多台机器人（含步兵机器人和自动防御机器人等），通过射击弹丸攻击对方机器人、防御塔和基地。与RoboMaster的5v5英雄射击不同，RoboTac更加强调战术策略（资源分配、攻防节奏、机器人协同）和自动化程度（基地为全自动防御，无需人工遥控）。每队5-10人，须来自同一学校。使用组委会规定的标准底盘和射击系统，队伍自行设计上层结构和战术算法。采用区域赛→国赛两级赛制。RoboTac机器人成本较RoboMaster更低（标准件比例更高），降低了参赛经济门槛。每年吸引全国200余所高校参赛。是机器人大赛系列中最具\"战术竞技\"和\"即时策略\"特色的赛项，获奖证书在自动化和AI行业具有较好认可度。",
-      "officialUrl": "https://www.robotac.cn",
-      "source": "竞观Compass",
-      "sourceVerified": false,
-      "lastUpdated": "2027-01-01",
-      "difficulty": "Intermediate",
-      "prize": "",
-      "region": "",
-      "status": "敬请关注",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "open-agentic-web-challenge",
@@ -6008,7 +7414,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://cognizant-agenticweb.devpost.com/",
+      "officialUrl": "https://www.cognizant.com/us/en/ai-lab/blog/open-agentic-web-challenge",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -6016,7 +7422,11 @@
       "prize": "$10,000",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "reference",
+      "originalUrl": "https://cognizant-agenticweb.devpost.com/",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "twilio-voice-ai-hackathon",
@@ -6039,7 +7449,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://twilio.devpost.com/",
+      "officialUrl": "https://www.twilio.com/en-us/blog/developers/tutorials/building-blocks/getting-started-voice-ai",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -6047,7 +7457,11 @@
       "prize": "$30,000",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "reference",
+      "originalUrl": "https://twilio.devpost.com/",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "cloud9-x-jetbrains-sky-s-the-limit-hackathon-2026",
@@ -6070,7 +7484,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://cloud9.devpost.com/",
+      "officialUrl": "https://www.newswire.com/news/cloud9-and-jetbrains-renew-partnership-bringing-back-sky-s-the-limit-22880254",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -6078,7 +7492,11 @@
       "prize": "$25,000",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "reference",
+      "originalUrl": "https://cloud9.devpost.com/",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "cosmo-hacks-2026",
@@ -6101,7 +7519,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://cosmohacks.devpost.com/",
+      "officialUrl": "https://www.cosmohacks.com/",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -6109,7 +7527,11 @@
       "prize": "$1,700",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "reference",
+      "originalUrl": "https://cosmohacks.devpost.com/",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "nebius-ai-builder-hackathon",
@@ -6132,7 +7554,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://nebiusaibuilderhackathon.devpost.com/",
+      "officialUrl": "https://luma.com/builders-ewq6",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -6140,7 +7562,11 @@
       "prize": "$50,000",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "reference",
+      "originalUrl": "https://nebiusaibuilderhackathon.devpost.com/",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "build-with-ai-pico-space-program",
@@ -6163,7 +7589,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://pico-space-program.devpost.com/",
+      "officialUrl": "https://picospaceprogram.com/",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -6171,7 +7597,11 @@
       "prize": "$66,000",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "reference",
+      "originalUrl": "https://pico-space-program.devpost.com/",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "syntax-hacks-2026",
@@ -6194,7 +7624,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://syntax-hacks-2026.devpost.com/",
+      "officialUrl": "https://www.syntaxhacks.org/",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -6202,7 +7632,11 @@
       "prize": "$0",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "reference",
+      "originalUrl": "https://syntax-hacks-2026.devpost.com/",
+      "linkStatus": "ok",
+      "primaryStatus": "http-403"
     },
     {
       "id": "code-for-humanity",
@@ -6233,7 +7667,10 @@
       "prize": "$0",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "http-403",
+      "primaryStatus": "http-403"
     },
     {
       "id": "learn-ar-with-specs",
@@ -6264,7 +7701,10 @@
       "prize": "$2,500",
       "region": "",
       "status": "报名中",
-      "confidence": "medium"
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "http-403",
+      "primaryStatus": "http-403"
     }
   ]
 }
