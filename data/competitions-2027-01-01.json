@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 08:46:18",
+  "updated_at": "2027-01-01 13:36:47",
   "total": 229,
   "source_counts": {
     "赛氪": 50,
@@ -12,9 +12,9 @@
   },
   "link_counts": {
     "total": 229,
-    "ok": 195,
-    "fixed": 27,
-    "failed": 7
+    "ok": 198,
+    "fixed": 31,
+    "failed": 0
   },
   "categories": {
     "外语类": 29,
@@ -370,8 +370,8 @@
       "status": "已截止",
       "confidence": "high",
       "linkKind": "source",
-      "linkStatus": "network",
-      "primaryStatus": "network"
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生广告艺术大赛",
@@ -852,8 +852,8 @@
       "region": "national",
       "status": "待更新",
       "linkKind": "source",
-      "linkStatus": "network",
-      "primaryStatus": "network"
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "ncevc-12月18日截止-2026年第六届大学生英语词汇竞赛报名通知",
@@ -2961,7 +2961,7 @@
         "resultDate": null
       },
       "description": "中国大学生机械工程创新创意大赛由中国机械工程学会主办，始创于2013年，2026年举办第八届。大赛并非单一赛事，而是由多个主题赛项组成的\"赛项矩阵\"——涵盖过程装备实践与创新赛、铸造工艺设计赛、材料热处理创新创业赛、起重机创意赛、物流技术（起重机）创意赛、智能制造大赛等方向。各赛项独立组织、独立命题、独立评奖，但共享大赛平台和品牌。每队2-5人（各赛项不同），须来自同一学校。各赛项赛程不同，一般采用初赛→决赛两级制。赛项内容紧贴机械工程行业实际需求，强调从设计到制造的全流程实践。部分赛项提供企业真实案例和工程数据，参赛队直接对接行业前沿问题。每年所有赛项合计吸引全国800余所高校参赛。核心工具：SolidWorks/CATIA/NX（设计）、ANSYS/ABAQUS（分析）、PLC/单片机（控制）。获奖证书在机械制造行业具有广泛认可度，对就业和职业资格评定有重要加分。",
-      "officialUrl": "https://www.cmes.org",
+      "officialUrl": "https://www.cmes.org/notice/010c5f85554e440e99d702008b58a26f.html",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 36,
@@ -2971,9 +2971,9 @@
       "prize": "",
       "region": "national",
       "status": "待更新",
-      "linkKind": "source",
-      "linkStatus": "downgrade",
-      "primaryStatus": "downgrade"
+      "linkKind": "reference",
+      "linkStatus": "ok",
+      "primaryStatus": "missing"
     },
     {
       "id": "中国机器人大赛暨robocup机器人世界杯中国赛",
@@ -3038,6 +3038,7 @@
       "region": "national",
       "status": "待更新",
       "linkKind": "reference",
+      "originalUrl": "https://www.cnsoftbei.com/",
       "linkStatus": "ok",
       "primaryStatus": "timeout"
     },
@@ -4372,8 +4373,8 @@
         "世界职业院校技能大赛"
       ],
       "linkKind": "source",
-      "linkStatus": "timeout",
-      "primaryStatus": "timeout"
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
     },
     {
       "id": "全国大学生机器人大秦-robotac",
@@ -4463,7 +4464,7 @@
         "resultDate": null
       },
       "description": "教育部《2023 全国普通高校大学生竞赛分析报告》认可赛事（白名单第 82 项）。",
-      "officialUrl": "https://www.zzhkgq.gov.cn/2025/06-11/3527886.html",
+      "officialUrl": "https://chinajob.mohrss.gov.cn/h5/c/2026-10-22/625753.shtml",
       "source": "教育部白名单(84项)",
       "sourceVerified": true,
       "whitelistRank": 82,
@@ -4474,7 +4475,7 @@
       "region": "national",
       "status": "待更新",
       "linkKind": "reference",
-      "linkStatus": "http-403",
+      "linkStatus": "ok",
       "primaryStatus": "missing"
     },
     {
@@ -5146,6 +5147,38 @@
       "primaryStatus": "ok"
     },
     {
+      "id": "2026第二届-冰雪杯-全国大学生外语写作大赛",
+      "name": "2026第二届“冰雪杯”全国大学生外语写作大赛",
+      "category": "外语类",
+      "subcategory": [],
+      "organizer": "",
+      "location": {
+        "province": "",
+        "city": "",
+        "display": ""
+      },
+      "timeline": {
+        "registrationStart": null,
+        "registrationDeadline": null,
+        "submissionDeadline": null,
+        "competitionDate": null,
+        "resultDate": null
+      },
+      "description": ".sk-rich-doc{container-type:inline-size;container-name:sk-rich-doc;overflow-x:hidden;max-width:100%;width:100%;min-width:0;box-sizing:border-box;} .sk-rich-doc *,.sk-rich-doc *::before,.sk-rich-doc *::after{box-sizing:border-box;} .sk-rich-doc{ --ink: #153A5E; --ink-2: #1D5C9E; --blue: #2E9BF0; --blue-deep: #1E78D6; --sky: #6FC4FF; --sky-l: #A9DBFF; --sky-ll: #E3F3FF; --mist: #F4FAFF; --line: #CB...",
+      "officialUrl": "https://new.saikr.com/vse/BXBXZ2026",
+      "source": "赛氪",
+      "sourceVerified": false,
+      "lastUpdated": "2027-01-01",
+      "difficulty": "Intermediate",
+      "prize": "",
+      "region": "",
+      "status": "敬请关注",
+      "confidence": "medium",
+      "linkKind": "source",
+      "linkStatus": "ok",
+      "primaryStatus": "ok"
+    },
+    {
       "id": "中国外文局翻译院外语职业体验实习营",
       "name": "中国外文局翻译院外语职业体验实习营",
       "category": "外语类",
@@ -5167,38 +5200,6 @@
       },
       "description": "真实走进中国外文局相关国际传播业务单位 实习证明+专业经验分享，一对一咨询+线下实习机会+持续种子库培养计划 多种职业“打包体验”模式，打破常规，一次实习多种体验 线上线下相结合 解决了许多京外大学生缺乏在京实习机会的难题。 一、实习单位 中国外文局翻译院（http://www.caot.org.cn），英文全称CICG Academy of Translation and Interpretation，简称为“ATI”，由原中国外文局翻译专业资格考评中心改组成立。中国翻译研究院的成立是在新的时代条件下，适应中国翻译事业发展需要，对外介绍中国发展进步、参与世界文明对话、促进世界对中国认知和了解、增进中国人民与各国人民友谊的重要举措。同时，中国翻译协会划入中国外文局翻译院。 截至2021年，共推出英、日、法、俄、德、西、阿、葡和朝/韩语等9个语种、3个级别共计55种考试，累计报考人数达168万人次，共计20.3万人获得翻译资格证书。中国外文局翻译院将聚焦整合翻译行业优质资源，推动翻译行业规范发展，满足国家对外翻译的高端需要，服务于国际传播事业，促进跨文化交流。 二、实习对象 实习营适..",
       "officialUrl": "https://new.saikr.com/vsp/CICGATISX",
-      "source": "赛氪",
-      "sourceVerified": false,
-      "lastUpdated": "2027-01-01",
-      "difficulty": "Intermediate",
-      "prize": "",
-      "region": "",
-      "status": "敬请关注",
-      "confidence": "medium",
-      "linkKind": "source",
-      "linkStatus": "ok",
-      "primaryStatus": "ok"
-    },
-    {
-      "id": "2026第二届-冰雪杯-全国大学生外语写作大赛",
-      "name": "2026第二届“冰雪杯”全国大学生外语写作大赛",
-      "category": "外语类",
-      "subcategory": [],
-      "organizer": "",
-      "location": {
-        "province": "",
-        "city": "",
-        "display": ""
-      },
-      "timeline": {
-        "registrationStart": null,
-        "registrationDeadline": null,
-        "submissionDeadline": null,
-        "competitionDate": null,
-        "resultDate": null
-      },
-      "description": ".sk-rich-doc{container-type:inline-size;container-name:sk-rich-doc;overflow-x:hidden;max-width:100%;width:100%;min-width:0;box-sizing:border-box;} .sk-rich-doc *,.sk-rich-doc *::before,.sk-rich-doc *::after{box-sizing:border-box;} .sk-rich-doc{ --ink: #153A5E; --ink-2: #1D5C9E; --blue: #2E9BF0; --blue-deep: #1E78D6; --sky: #6FC4FF; --sky-l: #A9DBFF; --sky-ll: #E3F3FF; --mist: #F4FAFF; --line: #CB...",
-      "officialUrl": "https://new.saikr.com/vse/BXBXZ2026",
       "source": "赛氪",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -7659,7 +7660,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://code-for-humanity.devpost.com/",
+      "officialUrl": "https://earn.chainreactionglobal.com/o/code-for-humanity-nill-0drwac",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -7668,8 +7669,9 @@
       "region": "",
       "status": "报名中",
       "confidence": "medium",
-      "linkKind": "source",
-      "linkStatus": "http-403",
+      "linkKind": "reference",
+      "originalUrl": "https://code-for-humanity.devpost.com/",
+      "linkStatus": "ok",
       "primaryStatus": "http-403"
     },
     {
@@ -7693,7 +7695,7 @@
         "resultDate": null
       },
       "description": "",
-      "officialUrl": "https://learn-specs.devpost.com/",
+      "officialUrl": "https://devgrantsdaily.com/items/2026-12-23-learn-ar-with-specs-round-3/",
       "source": "Devpost",
       "sourceVerified": false,
       "lastUpdated": "2027-01-01",
@@ -7702,8 +7704,9 @@
       "region": "",
       "status": "报名中",
       "confidence": "medium",
-      "linkKind": "source",
-      "linkStatus": "http-403",
+      "linkKind": "reference",
+      "originalUrl": "https://learn-specs.devpost.com/",
+      "linkStatus": "ok",
       "primaryStatus": "http-403"
     }
   ]
