@@ -53,7 +53,7 @@ def probe(url, timeout=8):
                 title = re.search(r"<title[^>]*>(.*?)</title>", data.decode("utf-8", "ignore"),
                                   flags=re.I | re.S)
                 if title and re.search(r"404 Not Found|页面不存在|域名出售|人机验证|Just a moment"
-                                       r"|Access Denied|Service Unavailable|安全验证", title[1], re.I):
+                                       r"|Access Denied|Service Unavailable|安全验证|统一身份认证|可疑请求拦截", title[1], re.I):
                     return "interstitial"
                 return "ok"
         return "redirect-limit"
@@ -115,33 +115,44 @@ def _check_all(urls):
     return results
 
 
+def _options(row):
+    entry = LINKS.get(row["name"])
+    if entry:
+        return entry.official, [u for u in (entry.reference, entry.alternate) if u], "reference"
+    primary = row.get("officialUrl") or ""
+    if row.get("source") == "Devpost":
+        deadline = (row.get("timeline") or {}).get("submissionDeadline")
+        ref = DEVPOST_REFERENCES.get((primary, deadline)) if isinstance(deadline, str) else None
+        return primary, [ref] if ref else [], "reference"
+    calendar = row.get("fallbackUrl")
+    return primary, [calendar] if calendar else [], "calendar"
+
+
 def validate_and_discover_urls(competitions):
     stats = {"total": len(competitions), "ok": 0, "fixed": 0, "failed": 0}
-    options = []
-    for row in competitions:
-        entry = LINKS.get(row["name"])
-        primary = entry.official if entry else row.get("officialUrl", "")
-        backup = entry.reference if entry else row.get("fallbackUrl", "")
-        kind = "reference" if entry else "calendar"
-        if row.get("source") == "Devpost" and isinstance(primary, str) and primary in DEVPOST_REFERENCES:
-            backup, kind = DEVPOST_REFERENCES[primary], "reference"
-        options.append((primary or "", backup or "", kind))
+    options = [_options(row) for row in competitions]
     checks = _check_all(u for u, _, _ in options)
-    checks.update(_check_all(b for u, b, _ in options if checks[_key(u)] != "ok"
-                             and _key(b) not in checks))
-    for row, (primary, backup, kind) in zip(competitions, options):
+    # 按优先级逐轮探测。前面的入口可用时不访问后续备用站。
+    for index in range(max((len(refs) for _, refs, _ in options), default=0)):
+        pending = [refs[index] for primary, refs, _ in options
+                   if len(refs) > index and _key(refs[index]) not in checks
+                   and checks[_key(primary)] != "ok"
+                   and not any(checks.get(_key(u)) == "ok" for u in refs[:index])]
+        checks.update(_check_all(pending))
+
+    for row, (primary, refs, kind) in zip(competitions, options):
         first = checks[_key(primary)]
         target = primary
-        status = first
         row["linkKind"] = "source"
-        if first != "ok" and backup:
-            if not primary or checks[_key(backup)] == "ok":
-                target = backup
-                status = checks[_key(backup)]
-                row["linkKind"] = kind
         if first != "ok":
-            print(f"[外链] {row['id']} 主入口={first} 备用={checks.get(_key(backup), 'none')}")
-        if target != primary and primary and first in {"http-403", "http-429", "interstitial"}:
+            target = next((u for u in refs if checks.get(_key(u)) == "ok"),
+                          primary or (refs[0] if refs else ""))
+            if target != primary:
+                row["linkKind"] = kind
+            states = [checks.get(_key(u), "skipped") for u in refs]
+            print(f"[外链] {row['id']} 主入口={first} 备用={states}")
+        status = checks[_key(target)]
+        if target != primary and primary and first in {"http-403", "http-429", "interstitial", "timeout", "network"}:
             row["originalUrl"] = primary
         if status in {"invalid", "missing"}:
             target = ""

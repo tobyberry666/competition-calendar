@@ -89,3 +89,24 @@ class LinkChecks(unittest.TestCase):
                 event("https://["), event("https://example.org/", name="正常")])
         self.assertFalse(rows[0]["officialUrl"])
         self.assertEqual(stats["ok"], 1)
+
+    def test_devpost_reference_is_scoped_to_the_same_round(self):
+        url = "https://learn-specs.devpost.com/"
+        current = event(url, source="Devpost", timeline={"submissionDeadline": "2027-01-25"})
+        later = event(url, source="Devpost", timeline={"submissionDeadline": "2027-03-25"})
+        with patch.object(links, "probe", side_effect=lambda u: "http-403" if u == url else "ok"):
+            links.validate_and_discover_urls([current, later])
+        self.assertEqual(current["originalUrl"], url)
+        self.assertEqual(current["linkKind"], "reference")
+        self.assertEqual(later["officialUrl"], url)
+        self.assertEqual(later["linkStatus"], "http-403")
+
+    def test_second_reference_only_requested_when_needed(self):
+        name = "全国职业院校技能大赛"
+        entry = LINKS[name]
+        for index, expected in enumerate([entry.official, entry.reference, entry.alternate]):
+            row = event(entry.official, name)
+            with patch.object(links, "probe", side_effect=lambda u: "ok" if u == expected else "http-403") as get:
+                links.validate_and_discover_urls([row])
+            self.assertEqual(row["officialUrl"], expected)
+            self.assertEqual(get.call_count, index + 1)

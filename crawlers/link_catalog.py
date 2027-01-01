@@ -6,10 +6,22 @@ from typing import NamedTuple
 class Entry(NamedTuple):
     official: str = ""
     reference: str = ""
+    alternate: str = ""
 
 
 # 精确比赛名称匹配，禁止按“化学”“设计”等关键字跨赛事套用。
+INNOVATION = Entry(
+    official="https://cy.ncss.cn",
+    reference="https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+    alternate="https://jw.cdu.edu.cn/info/1043/12294.htm",
+)
 LINKS = {
+    "中国国际大学生创新大赛": INNOVATION,
+    "中国国际“互联网+”大学生创新创业大赛": INNOVATION,
+    "中国大学生机械工程创新创意大赛": Entry(
+        reference="https://www.cmes.org/notice/010c5f85554e440e99d702008b58a26f.html",
+        alternate="https://www.hsu.edu.cn/35/bf/c3148a210367/page.htm",
+    ),
     "全国大学生信息安全竞赛": Entry(
         reference="https://cybersec.xjtu.edu.cn/info/1017/2212.htm",
     ),
@@ -101,13 +113,16 @@ LINKS = {
     ),
     "全国职业院校技能大赛": Entry(
         official="https://www.vcsc.org.cn/",
+        reference="https://www.moe.gov.cn/srcsite/A07/s7055/202608/t20260820_1447374.html",
+        alternate="https://www.sdpt.edu.cn/info/1042/23132.htm",
     ),
     "全国大学生机器人大赛-RoboTac": Entry(
         official="https://www.robotac.cn/",
         reference="https://cxcy.lzxk.edu.cn/info/1091/1868.htm",
     ),
     "世界技能大赛中国选拔赛": Entry(
-        reference="https://www.zzhkgq.gov.cn/2025/06-11/3527886.html",
+        reference="https://chinajob.mohrss.gov.cn/h5/c/2026-10-22/625753.shtml",
+        alternate="https://www.shnu.edu.cn/c4/0b/c16a836619/page.htm",
     ),
     "码蹄杯全国职业院校程序设计大赛": Entry(
         official="https://matiji.net/matibei",
@@ -122,13 +137,25 @@ CORRECTIONS = {
     "全国大学生机器人大秦-RoboTac": "全国大学生机器人大赛-RoboTac",
 }
 
-# 详情页拒绝自动请求时，可用主办方或合作方发布的同一场活动资料。
+# 平台可能在下一轮复用子域名。只在网址和提交期限均一致时使用同场参考资料。
+# 以下页面包含主办方公告、合作方活动介绍及转载信息，不替代报名入口。
 DEVPOST_REFERENCES = {
-    "https://cognizant-agenticweb.devpost.com/": "https://www.cognizant.com/us/en/ai-lab/blog/open-agentic-web-challenge",
-    "https://twilio.devpost.com/": "https://www.twilio.com/en-us/blog/developers/tutorials/building-blocks/getting-started-voice-ai",
-    "https://cloud9.devpost.com/": "https://www.newswire.com/news/cloud9-and-jetbrains-renew-partnership-bringing-back-sky-s-the-limit-22880254",
-    "https://cosmohacks.devpost.com/": "https://www.cosmohacks.com/",
-    "https://nebiusaibuilderhackathon.devpost.com/": "https://luma.com/builders-ewq6",
-    "https://pico-space-program.devpost.com/": "https://picospaceprogram.com/",
-    "https://syntax-hacks-2026.devpost.com/": "https://www.syntaxhacks.org/"
+    ("https://cognizant-agenticweb.devpost.com/", "2027-01-11"):
+        "https://www.cognizant.com/us/en/ai-lab/blog/open-agentic-web-challenge",
+    ("https://twilio.devpost.com/", "2027-01-25"):
+        "https://www.twilio.com/en-us/blog/developers/tutorials/building-blocks/getting-started-voice-ai",
+    ("https://cloud9.devpost.com/", "2027-01-12"):
+        "https://www.newswire.com/news/cloud9-and-jetbrains-renew-partnership-bringing-back-sky-s-the-limit-22880254",
+    ("https://cosmohacks.devpost.com/", "2027-01-18"):
+        "https://www.cosmohacks.com/",
+    ("https://nebiusaibuilderhackathon.devpost.com/", "2027-03-11"):
+        "https://luma.com/builders-ewq6",
+    ("https://pico-space-program.devpost.com/", "2027-02-01"):
+        "https://picospaceprogram.com/",
+    ("https://syntax-hacks-2026.devpost.com/", "2027-01-17"):
+        "https://www.syntaxhacks.org/",
+    ("https://code-for-humanity.devpost.com/", "2027-01-15"):
+        "https://earn.chainreactionglobal.com/o/code-for-humanity-nill-0drwac",
+    ("https://learn-specs.devpost.com/", "2027-01-25"):
+        "https://devgrantsdaily.com/items/2026-12-23-learn-ar-with-specs-round-3/",
 }
