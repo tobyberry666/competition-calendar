@@ -131,12 +131,13 @@ def _options(row):
 def validate_and_discover_urls(competitions):
     stats = {"total": len(competitions), "ok": 0, "fixed": 0, "failed": 0}
     options = [_options(row) for row in competitions]
+    preferred = {entry.official for entry in LINKS.values() if entry.prefer_reference}
     checks = _check_all(u for u, _, _ in options)
     # 按优先级逐轮探测。前面的入口可用时不访问后续备用站。
     for index in range(max((len(refs) for _, refs, _ in options), default=0)):
         pending = [refs[index] for primary, refs, _ in options
                    if len(refs) > index and _key(refs[index]) not in checks
-                   and checks[_key(primary)] != "ok"
+                   and (checks[_key(primary)] != "ok" or primary in preferred)
                    and not any(checks.get(_key(u)) == "ok" for u in refs[:index])]
         checks.update(_check_all(pending))
 
@@ -144,7 +145,7 @@ def validate_and_discover_urls(competitions):
         first = checks[_key(primary)]
         target = primary
         row["linkKind"] = "source"
-        if first != "ok":
+        if first != "ok" or primary in preferred:
             target = next((u for u in refs if checks.get(_key(u)) == "ok"),
                           primary or (refs[0] if refs else ""))
             if target != primary:
@@ -152,7 +153,7 @@ def validate_and_discover_urls(competitions):
             states = [checks.get(_key(u), "skipped") for u in refs]
             print(f"[外链] {row['id']} 主入口={first} 备用={states}")
         status = checks[_key(target)]
-        if target != primary and primary and first in {"http-403", "http-429", "interstitial", "timeout", "network"}:
+        if target != primary and primary and first in {"ok", "http-403", "http-429", "interstitial", "timeout", "network"}:
             row["originalUrl"] = primary
         if status in {"invalid", "missing"}:
             target = ""
@@ -163,7 +164,7 @@ def validate_and_discover_urls(competitions):
         row["primaryStatus"] = first
         if status != "ok":
             stats["failed"] += 1
-        elif first != "ok":
+        elif target != primary:
             stats["fixed"] += 1
         else:
             stats["ok"] += 1

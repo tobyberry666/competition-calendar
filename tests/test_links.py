@@ -110,3 +110,14 @@ class LinkChecks(unittest.TestCase):
                 links.validate_and_discover_urls([row])
             self.assertEqual(row["officialUrl"], expected)
             self.assertEqual(get.call_count, index + 1)
+
+    def test_browser_restricted_site_keeps_original_and_checked_reference(self):
+        name = "全国大学生机器人大赛-RoboTac"
+        entry = LINKS[name]
+        row = event(entry.official, name)
+        with patch.object(links, "probe", return_value="ok"):
+            _, stats = links.validate_and_discover_urls([row])
+        self.assertEqual(row["originalUrl"], entry.official)
+        self.assertEqual(row["officialUrl"], entry.reference)
+        self.assertEqual(row["linkKind"], "reference")
+        self.assertEqual(stats["fixed"], 1)

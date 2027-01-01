@@ -7,13 +7,15 @@ class Entry(NamedTuple):
     official: str = ""
     reference: str = ""
     alternate: str = ""
+    # 部分主页只支持 HTTP 或会拦截正常浏览器。保留原站，优先提供可访问的资料。
+    prefer_reference: bool = False
 
 
 # 精确比赛名称匹配，禁止按“化学”“设计”等关键字跨赛事套用。
 INNOVATION = Entry(
     official="https://cy.ncss.cn",
-    reference="https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
-    alternate="https://jw.cdu.edu.cn/info/1043/12294.htm",
+    reference="https://jw.cdu.edu.cn/info/1043/12294.htm",
+    alternate="https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
 )
 LINKS = {
     "中国国际大学生创新大赛": INNOVATION,
@@ -53,6 +55,7 @@ LINKS = {
         official="https://www.ncda.org.cn/",
     ),
     "全国周培源大学生力学竞赛": Entry(
+        prefer_reference=True,
         official="http://zpy.cstam.org.cn/index.aspx",
         reference="https://cxcyzx.neuq.edu.cn/info/1062/6179.htm",
     ),
@@ -93,7 +96,8 @@ LINKS = {
     ),
     "全国大学生统计建模大赛": Entry(
         official="https://www.ai-learning.net/",
-        reference="https://stat.bnu.edu.cn/tzgg4/eb0fed179fe7481c97a7d8ff80c9d261.htm",
+        reference="https://sds.nau.edu.cn/2026/0311/c1015a154732/page.htm",
+        alternate="https://stat.bnu.edu.cn/tzgg4/eb0fed179fe7481c97a7d8ff80c9d261.htm",
     ),
     "全国大学生基础医学创新研究暨实验设计论坛": Entry(
         reference="https://jwc.njucm.edu.cn/2026/0307/c4498a166142/page.htm",
@@ -108,15 +112,17 @@ LINKS = {
         reference="https://cxcyzx.neuq.edu.cn/info/1062/6273.htm",
     ),
     "“科云杯”全国大学生财会职业能力大赛": Entry(
+        prefer_reference=True,
         official="http://match.xmkeyun.com.cn/",
         reference="https://www.csust.edu.cn/jwc/info/1101/8152.htm",
     ),
     "全国职业院校技能大赛": Entry(
         official="https://www.vcsc.org.cn/",
-        reference="https://www.moe.gov.cn/srcsite/A07/s7055/202608/t20260820_1447374.html",
-        alternate="https://www.sdpt.edu.cn/info/1042/23132.htm",
+        reference="https://www.sdpt.edu.cn/info/1042/23132.htm",
+        alternate="https://www.moe.gov.cn/srcsite/A07/s7055/202608/t20260820_1447374.html",
     ),
     "全国大学生机器人大赛-RoboTac": Entry(
+        prefer_reference=True,
         official="https://www.robotac.cn/",
         reference="https://cxcy.lzxk.edu.cn/info/1091/1868.htm",
     ),
@@ -125,6 +131,7 @@ LINKS = {
         alternate="https://www.shnu.edu.cn/c4/0b/c16a836619/page.htm",
     ),
     "码蹄杯全国职业院校程序设计大赛": Entry(
+        prefer_reference=True,
         official="https://matiji.net/matibei",
         reference="https://www.hbvtc.edu.cn/info/1093/25028.htm",
     ),
