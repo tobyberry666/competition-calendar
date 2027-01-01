@@ -29,6 +29,7 @@ from crawlers import (
     merge_and_dedupe,
 )
 from crawlers.url_validator import validate_and_discover_urls
+from crawlers.rendered import ListTimeout
 
 
 def sort_by_deadline(competitions):
@@ -95,6 +96,9 @@ def collect_live():
                         rows.setdefault(row["id"], row)
                 except (TypeError, ValueError):
                     continue
+        except ListTimeout:
+            # 浏览器超时不代表整个榜单已清空。不要用缺少整榜的快照覆盖线上数据。
+            raise
         except Exception as exc:
             print(f"[{name}] 采集异常 {type(exc).__name__}")
         counts[name] = len(rows)

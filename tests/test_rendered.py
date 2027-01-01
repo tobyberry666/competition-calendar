@@ -15,6 +15,29 @@ CARD = """<div class="competition-card">
 
 
 class RenderedSources(unittest.TestCase):
+    def test_slow_page_reopens_once_and_closes_both_pages(self):
+        first, second = Mock(), Mock()
+        first.goto.side_effect = TimeoutError()
+        second.content.return_value = CARD
+        browser = Mock()
+        browser.new_page.side_effect = [first, second]
+        with patch.object(rendered.time, "sleep"):
+            self.assertEqual(rendered._read_list(browser, rendered.SAIKR, ".item", TimeoutError), CARD)
+        first.close.assert_called_once()
+        second.close.assert_called_once()
+
+    def test_persistent_timeout_cannot_overwrite_the_snapshot(self):
+        import main
+        browser = Mock()
+        browser.new_page.return_value.locator.return_value.first.wait_for.side_effect = TimeoutError()
+        with patch.object(rendered.time, "sleep"), patch.object(main, "write_snapshot") as write, \
+                patch.object(main, "crawl_saikr", side_effect=lambda **kw: rendered._read_list(
+                    browser, rendered.SAIKR, ".item", TimeoutError)):
+            with self.assertRaises(rendered.ListTimeout):
+                main.main()
+        self.assertEqual(browser.new_page.call_count, 2)
+        write.assert_not_called()
+
     def test_static_first(self):
         with patch.object(jingrace, "retry_get", return_value=Mock(text=CARD)), \
              patch.object(jingrace, "render_cards") as render:

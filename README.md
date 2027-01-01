@@ -25,6 +25,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory frontend
 
 Devpost 只提供提交期限。ICPC 使用年度分站汇总表，日期以主办方公告为准。赛氪热门榜和竞观可能需要 JavaScript，缺少可靠日期时保持空值。[Hackalist](https://www.hackalist.org/) 已停止维护，DoraHacks 旧接口无法解析。现读取 [MLH 当前赛季](https://www.mlh.com/events) 和 [ETHGlobal 官方日历](https://ethglobal.com/events)，按真实来源显示，仅纳入尚未结束、日期可确认的黑客松。活动开始日不代表报名截止日。动态页面改版后优先运行健康检查和离线测试。
 
+动态榜单首次渲染超时会自动重开页面再试一次。连续两次超时则停止本次发布，保留线上快照。可从 Actions 查看失败来源，确认恢复后重新运行。
+
 ### 如何核对外链
 
 - `crawlers/link_catalog.py` 按赛事全名或确切活动网址维护已核实入口。官网缺失或不可用时可提供高校通知、主办方公告等参考资料。校赛和历史通知只作查阅，不从中提取国赛日期。禁止自动将模糊搜索结果当成官网。

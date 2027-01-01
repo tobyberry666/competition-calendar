@@ -1,5 +1,6 @@
 """Optional browser fallback. Only read public list pages and visible card fields."""
 from datetime import date
+import time
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -10,9 +11,33 @@ from .seed_data import make_id
 SAIKR = "https://www.saikr.com/index/hot/contest"
 
 
+class ListTimeout(RuntimeError):
+    """持续超时不能视为源站已下架全部赛事。"""
+
+
+def _read_list(browser, url, selector, timeout_error):
+    for attempt in range(2):
+        page = browser.new_page()
+        try:
+            response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            if not response or not response.ok:
+                print(f"[浏览器] {url} HTTP {response.status if response else '无响应'}")
+                return ""
+            page.locator(selector).first.wait_for(state="visible", timeout=25000)
+            return page.content()
+        except timeout_error as exc:
+            if attempt:
+                raise ListTimeout(f"{url} 连续两次加载超时，保留已发布快照") from exc
+            print(f"[浏览器] {url} 首次加载超时，重新打开列表")
+        finally:
+            page.close()
+        time.sleep(2)
+
+
 def render_cards(url, selector):
     try:
         from playwright.sync_api import Error, sync_playwright
+        from playwright.sync_api import TimeoutError as BrowserTimeout
     except ImportError:
         print("[浏览器] 未安装可选依赖 requirements-browser.txt")
         return ""
@@ -23,13 +48,7 @@ def render_cards(url, selector):
             except Error:
                 browser = pw.chromium.launch(channel="msedge", headless=True, timeout=10000)
             try:
-                page = browser.new_page()
-                response = page.goto(url, wait_until="domcontentloaded", timeout=20000)
-                if not response or not response.ok:
-                    print(f"[浏览器] {url} HTTP {response.status if response else '无响应'}")
-                    return ""
-                page.locator(selector).first.wait_for(state="visible", timeout=12000)
-                return page.content()
+                return _read_list(browser, url, selector, BrowserTimeout)
             finally:
                 browser.close()
     except (Error, OSError) as exc:
