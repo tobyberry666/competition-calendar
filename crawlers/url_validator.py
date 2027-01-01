@@ -1,203 +1,159 @@
-"""
-URL 验证与自动发现模块
-每天自动检查所有竞赛官网链接，挂了的自动搜新的
-"""
+"""逐条核验入口。只切换到同一赛事的已核实参考资料或官方活动列表。"""
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from ipaddress import ip_address
 import re
+import socket
+import time
+from urllib.parse import urldefrag, urljoin, urlsplit
+
 import requests
-from bs4 import BeautifulSoup
-from urllib.parse import quote_plus
-from .retry import retry_get
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Accept-Language": "zh-CN,zh;q=0.9"
-}
+from .link_catalog import LINKS, DEVPOST_REFERENCES
 
-# 已知的可靠域名映射（当搜索找不到时的备选）
-KNOWN_DOMAINS = {
-    "ICPC": ["icpc.pku.edu.cn", "icpc.global"],
-    "CCPC": ["ccpc.edu.cn"],
-    "蓝桥杯": ["dasai.lanqiao.cn"],
-    "数学建模": ["mcm.edu.cn", "mcm.mcm.edu.cn"],
-    "数学竞赛": ["cmathc.cn"],
-    "英语竞赛": ["chinaneccs.cn"],
-    "电子设计": ["nuedc.com.cn"],
-    "信息安全": ["ciscn.cn"],
-    "计算机设计": ["jsjds.blcu.edu.cn"],
-    "创新大赛": ["cy.ncss.cn"],
-    "挑战杯": ["tiaozhanbei.net"],
-    "工程训练": ["gcxl.edu.cn"],
-    "电子商务": ["3chuang.net"],
-    "化工设计": ["chemyjs.com"],
-    "西门子杯": ["siemens.com.cn"],
-    "正大杯": ["china-cssc.org"],
-    "市场调查": ["china-cssc.org"],
-    "工行杯": ["gonghangbei.com"],
-    "广告": ["sun-ada.net"],
-    "大广赛": ["sun-ada.net"],
-    "外研社": ["uchallenge.unipus.cn"],
-    "英语演讲": ["uchallenge.unipus.cn"],
-    "机械创新": ["mechinnovation.cn"],
-}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; CompetitionCalendar/1.0)",
+           "Accept-Language": "zh-CN,zh;q=0.9"}
+
+
+def _valid(url):
+    target = urlsplit(url)
+    return (target.scheme in ("http", "https") and bool(target.hostname)
+            and target.username is None and target.port in (None, 80, 443)
+            and "\\" not in url and not any(ch.isspace() for ch in url))
+
+
+def _public(url):
+    target = urlsplit(url)
+    addresses = socket.getaddrinfo(target.hostname, None, type=socket.SOCK_STREAM)
+    return bool(addresses) and all(ip_address(a[4][0]).is_global for a in addresses)
+
+
+def probe(url, timeout=8):
+    """检查有限长度的响应，每次重定向均重新检查地址。"""
+    try:
+        for _ in range(5):
+            if not _valid(url):
+                return "invalid"
+            if not _public(url):
+                return "restricted"
+            with requests.get(url, headers=HEADERS, timeout=timeout, stream=True,
+                              allow_redirects=False) as response:
+                code = response.status_code
+                if response.is_redirect:
+                    dest = urljoin(url, response.headers["Location"])
+                    if url.startswith("https:") and dest.startswith("http:"):
+                        return "downgrade"
+                    url = dest
+                    continue
+                if not 200 <= code < 300:
+                    return f"http-{code}"
+                data = next(response.iter_content(16384), b"")
+                if not data.strip():
+                    return "empty"
+                title = re.search(r"<title[^>]*>(.*?)</title>", data.decode("utf-8", "ignore"),
+                                  flags=re.I | re.S)
+                if title and re.search(r"404 Not Found|页面不存在|域名出售|人机验证|Just a moment"
+                                       r"|Access Denied|Service Unavailable|安全验证", title[1], re.I):
+                    return "interstitial"
+                return "ok"
+        return "redirect-limit"
+    except requests.exceptions.SSLError:
+        return "tls"
+    except requests.Timeout:
+        return "timeout"
+    except socket.gaierror:
+        return "dns"
+    except (requests.RequestException, OSError):
+        return "network"
+    except (ValueError, UnicodeError):
+        return "invalid"
 
 
 def check_url(url, timeout=8):
-    """检查 URL 是否可访问，返回 (ok, status_code)"""
-    if not url:
-        return False, 0
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=timeout, allow_redirects=True)
-        return resp.status_code < 400, resp.status_code
-    except requests.RequestException:
-        return False, 0
+    """兼容原有调用方的 (ok, code) 格式。"""
+    status = probe(url, timeout) if url else "missing"
+    code = int(status[5:]) if status.startswith("http-") else 0
+    return status == "ok", 200 if status == "ok" else code
 
 
 def search_official_url(competition_name):
-    """通过搜索引擎搜索竞赛官网"""
-    # 方法1: DuckDuckGo HTML 搜索
-    try:
-        query = quote_plus(f"{competition_name} 官网")
-        url = f"https://html.duckduckgo.com/html/?q={query}"
-        resp = requests.get(url, headers=HEADERS, timeout=10)
-        soup = BeautifulSoup(resp.text, "html.parser")
-        
-        # 提取搜索结果链接
-        results = soup.select(".result__a")
-        for result in results[:5]:
-            href = result.get("href", "")
-            # DuckDuckGo 的链接格式可能是重定向 URL
-            if "uddg=" in href:
-                import urllib.parse
-                parsed = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
-                actual_url = parsed.get("uddg", [""])[0]
-                if actual_url and _is_relevant_url(actual_url, competition_name):
-                    return actual_url
-            elif href.startswith("http") and _is_relevant_url(href, competition_name):
-                return href
-    except Exception as e:
-        print(f"[URL搜索] DuckDuckGo 搜索失败: {e}")
-    
-    # 方法2: Bing 搜索
-    try:
-        query = quote_plus(f"{competition_name} 官网")
-        url = f"https://www.bing.com/search?q={query}&setlang=zh-CN"
-        resp = requests.get(url, headers=HEADERS, timeout=10)
-        soup = BeautifulSoup(resp.text, "html.parser")
-        
-        results = soup.select("li.b_algo h2 a")
-        for result in results[:5]:
-            href = result.get("href", "")
-            if href.startswith("http") and _is_relevant_url(href, competition_name):
-                return href
-    except Exception as e:
-        print(f"[URL搜索] Bing 搜索失败: {e}")
-    
-    return None
+    """只用核实过的同名官网。取消把通用搜索首条结果当成官网的行为。"""
+    entry = LINKS.get(competition_name)
+    return entry.official if entry else None
 
 
-def _is_relevant_url(url, competition_name):
-    """判断 URL 是否与竞赛相关"""
-    # 排除搜索引擎、社交媒体、广告链接
-    exclude_domains = [
-        "google.com", "bing.com", "baidu.com", "sogou.com",
-        "facebook.com", "twitter.com", "weibo.com", "zhihu.com",
-        "bilibili.com", "youtube.com", "github.com",
-        "ad.doubleclick.net", "doubleclick.net",
-    ]
-    url_lower = url.lower()
-    for domain in exclude_domains:
-        if domain in url_lower:
-            return False
-    
-    # 检查 URL 长度（太短的可能是首页）
-    if len(url) < 15:
-        return False
-    
-    return True
+def _key(url):
+    try:
+        return urldefrag(url).url if isinstance(url, str) and _valid(url) else ""
+    except ValueError:
+        return ""
+
+
+def _check_group(urls):
+    results = {}
+    for url in urls:
+        if results:
+            time.sleep(0.25)
+        status = probe(url)
+        if status in {"timeout", "network", "http-502", "http-503", "http-504"}:
+            time.sleep(0.6)
+            status = probe(url)
+        results[url] = status
+    return results
+
+
+def _check_all(urls):
+    # 同域串行，跨域有限并发。不同文本锚点只访问一次原页。
+    groups = defaultdict(list)
+    for url in dict.fromkeys(map(_key, urls)):
+        if url:
+            groups[urlsplit(url).hostname].append(url)
+    results = {"": "missing"}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for group in pool.map(_check_group, groups.values()):
+            results.update(group)
+    return results
 
 
 def validate_and_discover_urls(competitions):
-    """验证所有竞赛的官网链接，挂了的自动搜索新链接
-    
-    Args:
-        competitions: 竞赛列表（每个竞赛需有 name 和 officialUrl 字段）
-    
-    Returns:
-        更新后的竞赛列表 + 统计信息
-    """
     stats = {"total": len(competitions), "ok": 0, "fixed": 0, "failed": 0}
-    
-    for comp in competitions:
-        name = comp.get("name", "")
-        url = comp.get("officialUrl", "")
-        
-        # 检查现有 URL
-        if url:
-            ok, code = check_url(url)
-            if ok:
-                stats["ok"] += 1
-                continue
-        
-        # 保留聚合平台的原始出处，不用搜索结果替换。
-        if url and not comp.get("sourceVerified"):
+    options = []
+    for row in competitions:
+        entry = LINKS.get(row["name"])
+        primary = entry.official if entry else row.get("officialUrl", "")
+        backup = entry.reference if entry else row.get("fallbackUrl", "")
+        kind = "reference" if entry else "calendar"
+        if row.get("source") == "Devpost" and isinstance(primary, str) and primary in DEVPOST_REFERENCES:
+            backup, kind = DEVPOST_REFERENCES[primary], "reference"
+        options.append((primary or "", backup or "", kind))
+    checks = _check_all(u for u, _, _ in options)
+    checks.update(_check_all(b for u, b, _ in options if checks[_key(u)] != "ok"
+                             and _key(b) not in checks))
+    for row, (primary, backup, kind) in zip(competitions, options):
+        first = checks[_key(primary)]
+        target = primary
+        status = first
+        row["linkKind"] = "source"
+        if first != "ok" and backup:
+            if not primary or checks[_key(backup)] == "ok":
+                target = backup
+                status = checks[_key(backup)]
+                row["linkKind"] = kind
+        if first != "ok":
+            print(f"[外链] {row['id']} 主入口={first} 备用={checks.get(_key(backup), 'none')}")
+        if target != primary and primary and first in {"http-403", "http-429", "interstitial"}:
+            row["originalUrl"] = primary
+        if status in {"invalid", "missing"}:
+            target = ""
+        if row.get("timelineSource") == primary and status == "ok" and target != primary:
+            row.pop("timelineSource", None)
+        row["officialUrl"] = target
+        row["linkStatus"] = status
+        row["primaryStatus"] = first
+        if status != "ok":
             stats["failed"] += 1
-            continue
-        # URL 失效或不存在，尝试搜索
-        print(f"[URL验证] {name[:20]} 的链接失效(code={code if url else 'N/A'})，正在搜索...")
-        new_url = search_official_url(name)
-        
-        if new_url:
-            # 验证搜索到的 URL
-            ok, code = check_url(new_url)
-            if ok:
-                comp["officialUrl"] = new_url
-                comp["sourceVerified"] = False
-                stats["fixed"] += 1
-                print(f"[URL验证] ✓ 找到新链接: {new_url}")
-            else:
-                stats["failed"] += 1
+        elif first != "ok":
+            stats["fixed"] += 1
         else:
-            # 搜索也没找到，尝试已知域名
-            new_url = _try_known_domains(name)
-            if new_url:
-                ok, code = check_url(new_url)
-                if ok:
-                    comp["officialUrl"] = new_url
-                    comp["sourceVerified"] = False
-                    stats["fixed"] += 1
-                    print(f"[URL验证] ✓ 从已知域名恢复: {new_url}")
-                else:
-                    stats["failed"] += 1
-            else:
-                stats["failed"] += 1
-    
+            stats["ok"] += 1
     return competitions, stats
-
-
-def _try_known_domains(competition_name):
-    """尝试已知的可靠域名"""
-    for keyword, domains in KNOWN_DOMAINS.items():
-        if keyword in competition_name:
-            for domain in domains:
-                url = f"https://{domain}"
-                ok, _ = check_url(url)
-                if ok:
-                    return url
-                url = f"http://{domain}"
-                ok, _ = check_url(url)
-                if ok:
-                    return url
-    return None
-
-
-if __name__ == "__main__":
-    # 测试
-    test_comps = [
-        {"name": "ICPC亚洲区域赛", "officialUrl": "https://icpc.pku.edu.cn"},
-        {"name": "蓝桥杯软件和信息技术专业人才大赛", "officialUrl": "https://dasai.lanqiao.cn"},
-        {"name": "全国大学生数学建模竞赛", "officialUrl": "http://www.mcm.edu.cn"},
-    ]
-    result, stats = validate_and_discover_urls(test_comps)
-    print(f"\n统计: {stats}")
-    for comp in result:
-        print(f"  {comp['name'][:20]} → {comp['officialUrl']}")

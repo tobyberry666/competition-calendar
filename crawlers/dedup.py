@@ -9,6 +9,13 @@ import re
 import unicodedata
 from datetime import date
 
+# 仅合并已核实的同一赛事，保留合并前的详情 ID。
+EQUIVALENT = {
+    "未来设计师·全国高校数字艺术设计大赛 (NCDA)": "未来设计师·全国高校数字艺术设计大赛",
+    "全国大学生基础医学创新研究暨实验设计论坛（大赛）": "全国大学生基础医学创新研究暨实验设计论坛",
+    "世界职业院校技能大赛": "全国职业院校技能大赛",
+}
+
 # 昵称 / 旧名 -> 白名单官方名（保证正大杯↔市场调查 等被合并）
 ALIASES = {
     "正大杯": "全国大学生市场调查与分析大赛",
@@ -112,14 +119,20 @@ def merge_and_dedupe(all_lists):
     for comp_list in all_lists:
         for comp in comp_list:
             comp.setdefault("confidence", "high" if comp.get("sourceVerified") else "medium")
-            key = fuzzy_key(comp.get("name", ""))
+            name = comp.get("name", "")
+            key = fuzzy_key(EQUIVALENT.get(name, name))
             # 各分站的日期与报名链接独立，不能折叠进 ICPC 总条目。
             if comp.get("source") == "ICPC北京总部" and comp.get("region") == "regional":
                 key = "station:" + comp["name"]
             if not key:
                 key = "___" + comp.get("name", str(id(comp)))
             if key in buckets:
-                buckets[key] = _overlay(buckets[key], comp)
+                old = buckets[key]
+                merged = _overlay(old, comp)
+                if name in EQUIVALENT or old.get("name") == name:
+                    if comp.get("id") and comp["id"] != merged.get("id"):
+                        merged.setdefault("alternateIds", []).append(comp["id"])
+                buckets[key] = merged
             else:
                 buckets[key] = comp
                 order.append(key)

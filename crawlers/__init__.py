@@ -1,9 +1,9 @@
 from .saikr import crawl_all as crawl_saikr
 from .icpc import crawl_icpc_regional
-from .hackalist import crawl_hackathons
+from .hackalist import crawl_hackathons, crawl_mlh
 from .jingsai52 import crawl_all as crawl_52jingsai
 from .jingrace import crawl_jingrace
-from .dorahacks import crawl_dorahacks
+from .dorahacks import crawl_dorahacks, crawl_ethglobal
 from .devpost import crawl_devpost
 from .business_liberal_arts import crawl_business_liberal
 from .seed_data import get_seed_competitions
@@ -14,6 +14,8 @@ from .url_validator import validate_and_discover_urls
 
 __all__ = [
     "crawl_saikr",
+    "crawl_mlh",
+    "crawl_ethglobal",
     "crawl_icpc_regional",
     "crawl_hackathons",
     "crawl_52jingsai",

@@ -10,6 +10,7 @@ from datetime import datetime
 
 from .categories import guess_category
 from .seed_data import make_id
+from .link_catalog import LINKS, CORRECTIONS
 
 # 序号 -> (竞赛名称, 主办单位, 官方URL[有把握才填])
 # 名称严格对齐《2023 竞赛目录》官方表述，便于后续去重（别名归一）。
@@ -114,8 +115,12 @@ def get_whitelist_competitions():
     now = datetime.now().strftime("%Y-%m-%d")
     result = []
     for rank, name, organizer, url in _WHITELIST:
+        original_id = make_id(name)
+        name = CORRECTIONS.get(name, name)
+        if name in LINKS:
+            url = LINKS[name].official
         comp = {
-            "id": make_id(name),
+            "id": original_id,
             "name": name,
             "category": guess_category(name),
             "subcategory": [],

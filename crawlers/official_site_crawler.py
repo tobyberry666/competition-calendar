@@ -1,18 +1,18 @@
 """
-官网直采截止日期爬虫（"自动搜官网"的准确版）
-- 输入：白名单竞赛列表（含 officialUrl，缺失则先尝试搜索发现）
+官网直采截止日期爬虫
+- 输入：白名单竞赛列表（含 officialUrl，只从已有官网提取日期）
 - 对每个官网用 requests 抓取，结构化提取报名截止 / 比赛日期
 - 日期合法性校验：仅接受 本年起三年内且格式合法的日期
 - 失败 / 无日期：保留白名单基础信息并标 status="待更新"，绝不丢弃条目
-- 复用 saikr 的日期解析与 url_validator 的发现能力
+- 同一 URL 每轮仅抓取一次，不使用参考资料推断日期
 """
 import re
-import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date
 
 from .retry import retry_get
 from .saikr import parse_date, parse_date_from_text
-from .url_validator import search_official_url, check_url
+from bs4 import BeautifulSoup
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -97,42 +97,27 @@ def extract_timeline(text):
     return None, None
 
 
+def _fetch_dates(url):
+    try:
+        response = retry_get(url, headers=HEADERS, timeout=10, max_retries=2)
+        response.encoding = response.apparent_encoding or "utf-8"
+        soup = BeautifulSoup(response.text, "html.parser")
+        return extract_timeline(soup.get_text(" ", strip=True))
+    except Exception as exc:
+        print(f"[官网直采] {url} 日期未更新 {type(exc).__name__}")
+        return None, None
+
+
 def crawl_official_deadlines(competitions, max_items=None):
-    """对白名单竞赛逐站直采截止日期。返回 enriched 列表（条目数不变）。"""
+    """对白名单官网限并发采集，按原顺序填回，不抓取校赛参考资料。"""
     items = competitions if max_items is None else competitions[:max_items]
-    enriched = []
-    discovered = 0
+    urls = list(dict.fromkeys(row["officialUrl"] for row in items if row.get("officialUrl")))
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        results = dict(zip(urls, pool.map(_fetch_dates, urls)))
+
     filled = 0
-
     for comp in items:
-        name = comp.get("name", "")
-        url = comp.get("officialUrl", "")
-
-        # 缺失官网则先尝试搜索发现
-        if not url:
-            try:
-                found = search_official_url(name)
-            except Exception:
-                found = None
-            if found:
-                url = found
-                comp["officialUrl"] = found
-                comp["sourceVerified"] = False
-                discovered += 1
-
-        reg_deadline = None
-        comp_date = None
-
-        if url:
-            try:
-                resp = retry_get(url, headers=HEADERS, timeout=10)
-                resp.encoding = resp.apparent_encoding or "utf-8"
-                soup = __import__("bs4").BeautifulSoup(resp.text, "html.parser")
-                full_text = soup.get_text(" ", strip=True)
-                reg_deadline, comp_date = extract_timeline(full_text)
-            except Exception as e:
-                print(f"[官网直采] {name[:18]} 抓取失败: {e}")
-
+        reg_deadline, comp_date = results.get(comp.get("officialUrl"), (None, None))
         timeline = comp.setdefault("timeline", {})
         if reg_deadline:
             timeline["registrationDeadline"] = reg_deadline
@@ -146,11 +131,8 @@ def crawl_official_deadlines(competitions, max_items=None):
         else:
             comp["status"] = "待更新"
 
-        enriched.append(comp)
-        time.sleep(0.4)  # 礼貌延时
-
-    print(f"[官网直采] 发现官网 {discovered} 条，成功提取日期 {filled} 条 / 共 {len(enriched)} 条")
-    return enriched
+    print(f"[官网直采] 访问 {len(urls)} 个官网，成功提取日期 {filled} 条 / 共 {len(items)} 条")
+    return items
 
 
 if __name__ == "__main__":

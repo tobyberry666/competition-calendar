@@ -81,11 +81,17 @@
                 ...c,
                 difficulty: ({ Beginner: '入门', Intermediate: '中级', Advanced: '高级' })[c.difficulty] || c.difficulty,
                 subcategory: Array.isArray(c.subcategory) ? c.subcategory : [],
+                originalUrl: /^https?:\/\//i.test(c.originalUrl) ? c.originalUrl : '',
                 timelineSource: /^https?:\/\//i.test(c.timelineSource) ? c.timelineSource : '',
                 officialUrl: /^https?:\/\//i.test(c.officialUrl) ? c.officialUrl : '',
                 timeline: c.timeline || {},
                 location: c.location || {}
             }));
+            const aliases = new Map();
+            for (const item of allCompetitions) {
+                for (const id of item.alternateIds || []) aliases.set(id, item.id);
+            }
+            favorites = [...new Set(favorites.map(id => aliases.get(id) || id))];
             return true;
         } catch (e) {
             console.error('Failed to load data:', e);
@@ -488,7 +494,7 @@
 
     // ── Detail page ──
     function renderDetail(app, id) {
-        const comp = allCompetitions.find(c => c.id === id);
+        const comp = allCompetitions.find(c => c.id === id || c.alternateIds?.includes(id));
         if (!comp) {
             app.innerHTML = `<div class="empty-state"><div class="empty-state-text">竞赛未找到</div></div>`;
             return;
@@ -513,8 +519,9 @@
                 <div class="detail-tags">${tags.join('')}</div>
 
                 <div class="detail-actions">
+                    ${comp.originalUrl ? `<a href="${esc(comp.originalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">原站（可能受限）</a>` : ''}
                     ${comp.timelineSource ? `<a href="${esc(comp.timelineSource)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">日程出处</a>` : ''}
-                    ${comp.officialUrl ? `<a href="${esc(comp.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🔗 查看来源</a>` : ''}
+                    ${comp.officialUrl ? `<a href="${esc(comp.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🔗 ${comp.linkKind === 'reference' ? '查阅参考资料' : comp.linkKind === 'calendar' ? '查看活动日历' : '查看来源'}</a>` : ''}
                     <button class="btn btn-outline ${favClass}" onclick="window._toggleFav(event,'${esc(comp.id)}')">${favStar} 收藏</button>
                 </div>
 
@@ -524,7 +531,7 @@
                     <div class="detail-label">Location</div>
                     <div class="detail-value">${esc(loc.display || [loc.province, loc.city].filter(Boolean).join(' · ') || '未知')}</div>
                     <div class="detail-label">Source</div>
-                    <div class="detail-value">${esc(comp.source || '未知')}${comp.sourceVerified ? ' ✓ 已验证' : ''}</div>
+                    <div class="detail-value">${esc(comp.source || '未知')}${comp.sourceVerified ? ' · 目录收录' : ''}${comp.linkKind === 'reference' ? ' · 参考资料，报名请核实当届公告' : ''}${comp.linkStatus && comp.linkStatus !== 'ok' ? ' · 自动检查未通过，请手动确认' : ''}</div>
                     ${comp.prize ? `<div class="detail-label">Prize</div><div class="detail-value">${esc(comp.prize)}</div>` : ''}
                     ${comp.lastUpdated ? `<div class="detail-label">Updated</div><div class="detail-value">${esc(comp.lastUpdated)}</div>` : ''}
                 </div>

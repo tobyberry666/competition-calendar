@@ -17,10 +17,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from crawlers import (
     crawl_saikr,
     crawl_icpc_regional,
-    crawl_hackathons,
+    crawl_mlh,
     crawl_52jingsai,
     crawl_jingrace,
-    crawl_dorahacks,
+    crawl_ethglobal,
     crawl_devpost,
     crawl_business_liberal,
     get_seed_competitions,
@@ -78,7 +78,7 @@ def collect_live():
         ("赛氪", lambda: crawl_saikr(max_pages=3)),
         ("我爱竞赛网", lambda: crawl_52jingsai(max_pages=3)),
         ("竞观", crawl_jingrace), ("ICPC", crawl_icpc_regional),
-        ("Hackalist", crawl_hackathons), ("DoraHacks", crawl_dorahacks),
+        ("MLH", crawl_mlh), ("ETHGlobal", crawl_ethglobal),
         ("Devpost", crawl_devpost),
     ]
     groups, counts = [], {}
@@ -166,7 +166,7 @@ def main():
         merged, url_stats = validate_and_discover_urls(merged)
         print(f"[URL] 验证完成: {url_stats['ok']} 正常, {url_stats['fixed']} 修复, {url_stats['failed']} 失败")
     except Exception as e:
-        print(f"[URL] 验证异常: {e}")
+        raise RuntimeError("外链校验异常，保留上次快照") from e
 
     sorted_list = sort_by_deadline(merged)
     categories = count_categories(sorted_list)
@@ -184,6 +184,7 @@ def main():
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "total": len(sorted_list),
         "source_counts": counts,
+        "link_counts": url_stats,
         "categories": categories,
         "competitions": sorted_list
     }

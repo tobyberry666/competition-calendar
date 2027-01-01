@@ -1,65 +1,51 @@
-"""
-Hackalist API - 全球黑客松数据源
-公开JSON API，无需爬虫
-"""
-import requests
+"""Hackalist 已停止更新，改读 MLH 官网自动跳转的当前赛季。"""
+import json
+import re
 from datetime import datetime
+from urllib.parse import urlsplit
 
+from bs4 import BeautifulSoup
+
+from .hackathon_event import event_record, utc_today
 from .retry import retry_get
-from .seed_data import make_id
-from .saikr import guess_difficulty
 
-API_URL = "https://hackalist.org/api/events"
+MLH_URL = "https://www.mlh.com/events"
 
 
-def crawl_hackathons():
-    """从 Hackalist 获取全球黑客松列表"""
-    competitions = []
-
-    try:
-        resp = retry_get(API_URL, timeout=15)
-        data = resp.json()
-
-        for event in data:
-            title = event.get("title", "")
-            comp_id = make_id(title)
-            start_date = event.get("startDate", "")
-            end_date = event.get("endDate", "")
-
-            competitions.append({
-                "id": comp_id,
-                "name": title,
-                "category": "计算机类",
-                "subcategory": ["黑客松"],
-                "organizer": "",
-                "location": {"province": "", "city": "", "display": event.get("location", "")},
-                "timeline": {
-                    "registrationStart": None,
-                    "registrationDeadline": None,
-                    "submissionDeadline": None,
-                    "competitionDate": start_date if start_date else None,
-                    "resultDate": end_date if end_date else None
-                },
-                "description": event.get("description", ""),
-                "officialUrl": event.get("url", ""),
-                "source": "Hackalist",
-                "sourceVerified": False,
-                "lastUpdated": datetime.now().strftime("%Y-%m-%d"),
-                "difficulty": guess_difficulty(title),
-                "prize": "",
-                "region": "",
-                "status": "报名中" if event.get("isAccepting", False) else "未开始"
-            })
-
-        print(f"[Hackalist] 获取到 {len(competitions)} 条黑客松")
-
-    except Exception as e:
-        print(f"[Hackalist] 获取失败: {e}")
-
-    return competitions
+def parse_mlh(html, calendar, today):
+    page = BeautifulSoup(html, "html.parser").select_one('script[data-page][type="application/json"]')
+    if page is None:
+        raise ValueError("MLH 页面缺少赛季数据")
+    events = json.loads(page.get_text())["props"]["upcomingEvents"]
+    if not isinstance(events, list):
+        raise ValueError("MLH 活动列表格式变化")
+    rows = {}
+    for event in events:
+        try:
+            if event.get("status") in ("cancelled", "canceled"):
+                continue
+            start = datetime.fromisoformat(event["startsAt"]).date()
+            end = datetime.fromisoformat(event["endsAt"]).date()
+            row = event_record("MLH", event["name"], event["websiteUrl"], calendar,
+                               start, end, today, event.get("location"))
+            if row:
+                rows.setdefault(row["id"], row)
+        except (KeyError, ValueError, TypeError, AttributeError):
+            continue
+    return list(rows.values())
 
 
-if __name__ == "__main__":
-    data = crawl_hackathons()
-    for item in data[:5]:
-        print(item["name"], "-", item["location"]["display"])
+def crawl_mlh():
+    response = retry_get(MLH_URL, timeout=15)
+    target = urlsplit(response.url)
+    if (target.scheme != "https" or target.netloc != "www.mlh.com"
+            or not re.fullmatch(r"/(?:seasons/\d{4}/)?events/?", target.path)):
+        raise ValueError("MLH 未返回官方赛季页面")
+    calendar = "https://www.mlh.com" + target.path
+    rows = parse_mlh(response.content, calendar, utc_today())
+    print(f"[MLH] 有效黑客松 {len(rows)} 条")
+    return rows
+
+
+# 兼容原有导入，数据的 source 明确标注 MLH。
+crawl_hackathons = crawl_mlh
