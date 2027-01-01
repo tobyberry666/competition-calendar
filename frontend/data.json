@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 13:36:47",
+  "updated_at": "2027-01-01 13:41:47",
   "total": 229,
   "source_counts": {
     "赛氪": 50,
@@ -12,8 +12,8 @@
   },
   "link_counts": {
     "total": 229,
-    "ok": 198,
-    "fixed": 31,
+    "ok": 195,
+    "fixed": 34,
     "failed": 0
   },
   "categories": {
@@ -2928,7 +2928,7 @@
         "resultDate": null
       },
       "description": "全国周培源大学生力学竞赛由教育部高等学校力学基础课程教学指导委员会和中国力学学会联合主办，始创于1988年（以周培源先生命名），2026年举办第十四届。竞赛分个人赛（理论力学+材料力学，闭卷笔试）和团体赛（力学综合实验/设计制作+现场答辩）两个赛程。个人赛通常在5月全国统一举行，报名参赛人数众多，覆盖面广；团体赛由个人赛成绩优异者组队参加（每队3人），通常在8月举行。个人赛考试大纲涵盖工程力学（理论力学和材料力学）的本科核心教学内容。团体赛将理论与实验结合，考察综合解决工程力学问题的能力。采用个人赛全国统考→团体赛邀请制两级模式。每年吸引全国300余所理工科高校、超3万名学生参加个人赛。竞赛以周培源先生\"严谨、求实、创新\"的学术精神为指导，获奖证书在航空航天、汽车、土木和机械工程等行业的保研和就业中具有极高认可度。是中国力学界历史最悠久、学术权威性最高的学科竞赛。",
-      "officialUrl": "http://zpy.cstam.org.cn/index.aspx",
+      "officialUrl": "https://cxcyzx.neuq.edu.cn/info/1062/6179.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 35,
@@ -2938,7 +2938,8 @@
       "prize": "",
       "region": "national",
       "status": "待更新",
-      "linkKind": "source",
+      "linkKind": "reference",
+      "originalUrl": "http://zpy.cstam.org.cn/index.aspx",
       "linkStatus": "ok",
       "primaryStatus": "ok"
     },
@@ -3987,7 +3988,7 @@
         "resultDate": null
       },
       "description": "全国大学生统计建模大赛由中国统计教育学会主办，始创于2009年，自2021年起改为每年举办一届，2023年入选教育部《全国普通高校大学生竞赛分析报告》竞赛目录，2026年举办第十二届。本届主题为\"服务国家战略 创新统计赋能\"。大赛以论文赛形式开展，三人组队，分本科生组和研究生组竞技。参赛队须围绕主题自拟题目，收集真实数据，运用统计学方法进行分析建模，撰写研究论文。论文评审含初评（材料评审）和终评（答辩）两个阶段。2025年第十一届参赛队伍达30941支，覆盖28个省（区、市）的众多高校，参赛师生逾10万人，是全国规模最大的统计学科竞赛。大赛特别强调真实数据的使用和统计方法的科学性，鼓励跨学科选题（经济、社会、医学、环境等）。获奖论文有机会推荐至《统计研究》等核心期刊发表。推荐使用R、Python、SPSS、Stata等统计工具。",
-      "officialUrl": "https://stat.bnu.edu.cn/tzgg4/eb0fed179fe7481c97a7d8ff80c9d261.htm",
+      "officialUrl": "https://sds.nau.edu.cn/2026/0311/c1015a154732/page.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 68,
@@ -4326,7 +4327,7 @@
         "resultDate": null
       },
       "description": "\"科云杯\"全国大学生财会职业能力大赛由中国商业会计学会主办，始创于2015年，2026年举办第十届。大赛以\"以赛促学、以赛促就\"为宗旨，模拟企业财会岗位的真实工作场景——含出纳、成本会计、总账会计、税务会计、财务主管等岗位角色。竞赛内容涵盖会计凭证填制与审核、账务处理与过账、成本核算与管理、纳税申报与筹划、财务报表编制与分析、预算编制与执行监控等财会全流程。使用科云财会职业能力养成平台进行在线操作。每队4人，分别扮演4个财会岗位角色。采用省赛（线上）→国赛（线下集中）两级赛制。每年吸引全国500余所高校、超万支队伍参赛。大赛紧跟中国财会行业数字化转型趋势，2023年起增设\"财务大数据分析\"和\"RPA财务机器人应用\"模块。获奖证书在会计师事务所（四大/本土八大）和企业财务部门的招聘中有重要加分。是中国财会类专业覆盖面最广、与职业资格考试衔接最紧密的实务型国家级竞赛。",
-      "officialUrl": "http://match.xmkeyun.com.cn/",
+      "officialUrl": "https://www.csust.edu.cn/jwc/info/1101/8152.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 78,
@@ -4336,7 +4337,8 @@
       "prize": "",
       "region": "national",
       "status": "待更新",
-      "linkKind": "source",
+      "linkKind": "reference",
+      "originalUrl": "http://match.xmkeyun.com.cn/",
       "linkStatus": "ok",
       "primaryStatus": "ok"
     },
@@ -4530,7 +4532,7 @@
         "resultDate": null
       },
       "description": "码蹄杯全国职业院校程序设计大赛由工信部人才交流中心主办，始创于2020年，2026年举办第六届。大赛以\"码动未来、蹄疾步稳\"为寓意，面向全国职业院校（含高职、中职）学生，是中国职业院校领域规模最大、专业度最高的程序设计竞赛。设算法设计方向（个人赛，使用C/C++/Java/Python语言在OJ平台完成编程题，按解题数和罚时排名）和应用开发方向（团队赛，完成Web应用/移动应用/微信小程序等项目开发，提交作品并答辩）。算法赛分高职组和中职组独立评奖。每队应用开发方向不超过3人。采用初赛（线上OJ/线上提交）→决赛（线下机试/现场答辩）两级赛制。每年吸引全国600余所职业院校、超3万名学生参赛。大赛与华为、腾讯、百度等企业的\"数字蓝领\"人才需求紧密对接，获奖选手有机会获得合作企业校招绿色通道和实习offer。码蹄杯对职业院校学生而言，不仅是技能竞赛，更是改变职业轨迹的重要机会——往届金牌选手多已进入一线互联网企业从事软件开发和技术支持岗位。",
-      "officialUrl": "https://matiji.net/matibei",
+      "officialUrl": "https://www.hbvtc.edu.cn/info/1093/25028.htm",
       "source": "教育部白名单(84项) + 竞观Compass",
       "sourceVerified": true,
       "whitelistRank": 84,
@@ -4540,7 +4542,8 @@
       "prize": "",
       "region": "national",
       "status": "待更新",
-      "linkKind": "source",
+      "linkKind": "reference",
+      "originalUrl": "https://matiji.net/matibei",
       "linkStatus": "ok",
       "primaryStatus": "ok"
     },
